@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Pathwise</title>
+  <meta name="description" content="Your Pathwise learning dashboard — track progress, continue courses and manage your certificates.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <!-- bootstrap-cdn-link -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- custom-css-link -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- favicon-link -->
+  <link rel="icon" type="image/x-icon" href="assets/image/favicon.svg">
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="flex min-h-screen">
+    <!-- sidebar-overlay-start (mobile) -->
+    <div id="sidebar-overlay" class="dash-overlay fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-40 lg:hidden opacity-0 invisible pointer-events-none"></div>
+    <!-- sidebar-overlay-end -->
+    <!-- sidebar-start -->
+    <aside id="sidebar"
+      class="dash-sidebar closed fixed lg:sticky top-0 left-0 h-screen w-72 shrink-0 bg-ink text-paper/85 flex flex-col z-50 lg:z-30">
+
+      <div class="flex items-center justify-between px-6 h-16 lg:h-20 border-b border-paper/10 shrink-0">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-lg bg-paper flex items-center justify-center">
+            <i data-lucide="route" class="w-5 h-5 text-ink"></i>
+          </span>
+          <span class="font-display font-bold text-xl tracking-tight text-paper">Pathwise</span>
+        </a>
+        <button id="sidebar-close" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg hover:bg-paper/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto no-scrollbar px-6 py-6 space-y-1 font-medium text-sm">
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 px-3">Menu</p>
+
+        <a href="#top" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-xl">
+          <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 w-[18px] h-[18px]"></i> Dashboard
+        </a>
+        <a href="courses.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="book-open" class="w-[18px] h-[18px]"></i> My Courses
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="calendar-clock" class="w-[18px] h-[18px]"></i> Schedule
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="award" class="w-[18px] h-[18px]"></i> Certificates
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="heart" class="w-[18px] h-[18px]"></i> Wishlist
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors relative">
+          <i data-lucide="message-square" class="w-[18px] h-[18px]"></i> Messages
+          <span class="ml-auto text-[11px] font-mono-tag bg-amber text-ink px-1.5 py-0.5 rounded-full leading-none">3</span>
+        </a>
+
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 mt-6 px-3">Account</p>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="settings" class="w-[18px] h-[18px]"></i> Settings
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors">
+          <i data-lucide="circle-help" class="w-[18px] h-[18px]"></i> Help &amp; Support
+        </a>
+      </nav>
+
+      <div class="p-4 shrink-0 border-t border-paper/10">
+        <div class="rounded-2xl bg-paper/5 p-3.5 flex items-center gap-3">
+          <img src="https://i.pravatar.cc/80?img=47" alt="Aisha Rahman" class="w-10 h-10 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-paper truncate">Aisha Rahman</p>
+            <p class="text-xs text-paper/50 truncate">Pro learner</p>
+          </div>
+          <a href="login.html" aria-label="Log out" class="ml-auto p-2 rounded-lg hover:bg-paper/10 shrink-0">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+    <!-- sidebar-end -->
+    <!-- main-column-start -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- dashboard-header-start -->
+      <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-ink/5">
+        <div class="flex items-center gap-3 sm:gap-4 h-16 lg:h-20 px-4 sm:px-6 lg:px-8">
+
+          <button id="sidebar-open" aria-label="Open menu" class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-ink/5 shrink-0">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+
+          <div>
+            <p class="font-mono-tag text-[10px] tracking-widest uppercase text-teal font-semibold hidden sm:block">Dashboard</p>
+            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight leading-tight">Good afternoon, Aisha</h1>
+          </div>
+
+          <label class="relative flex-1 max-w-sm ml-2 hidden md:block">
+            <span class="sr-only">Search your courses</span>
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate2"></i>
+            <input type="text" placeholder="Search your courses..."
+              class="w-full pl-10 pr-3 py-2.5 rounded-full bg-white border border-ink/10 text-sm placeholder:text-slate2 outline-none focus:border-teal focus:ring-1 focus:ring-teal transition">
+          </label>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
+
+            <button aria-label="Search" class="md:hidden p-2.5 rounded-full hover:bg-ink/5">
+              <i data-lucide="search" class="w-5 h-5"></i>
+            </button>
+
+            <!-- notifications-start -->
+            <div class="relative">
+              <button id="notif-btn" aria-label="Notifications" aria-expanded="false"
+                class="relative p-2.5 rounded-full hover:bg-ink/5 transition-colors">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+                <span class="badge-dot"></span>
+              </button>
+              <div id="notif-panel"
+                class="dropdown-panel absolute right-0 mt-2 w-80 max-w-[88vw] bg-white rounded-2xl shadow-cardHover border border-ink/5 p-2 z-40">
+                <div class="flex items-center justify-between px-3 py-2">
+                  <p class="font-display font-semibold text-sm">Notifications</p>
+                  <span class="text-xs font-mono-tag text-teal font-semibold">4 new</span>
+                </div>
+                <div class="max-h-80 overflow-y-auto no-scrollbar divide-y divide-ink/5">
+                  <a href="#" class="flex gap-3 px-3 py-3 hover:bg-ink/[0.03] rounded-xl">
+                    <span class="w-9 h-9 rounded-full bg-teal/10 text-teal flex items-center justify-center shrink-0"><i data-lucide="badge-check" class="w-4 h-4"></i></span>
+                    <span class="min-w-0"><span class="text-sm block leading-snug">Your <b>UI/UX Fundamentals</b> certificate is ready to download.</span><span class="text-xs text-slate2">2h ago</span></span>
+                  </a>
+                  <a href="#" class="flex gap-3 px-3 py-3 hover:bg-ink/[0.03] rounded-xl">
+                    <span class="w-9 h-9 rounded-full bg-amber/15 text-amber-dark flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                    <span class="min-w-0"><span class="text-sm block leading-snug"><b>Marcus Webb</b> replied to your question in Module 4.</span><span class="text-xs text-slate2">5h ago</span></span>
+                  </a>
+                  <a href="#" class="flex gap-3 px-3 py-3 hover:bg-ink/[0.03] rounded-xl">
+                    <span class="w-9 h-9 rounded-full bg-coral/10 text-coral flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-4 h-4"></i></span>
+                    <span class="min-w-0"><span class="text-sm block leading-snug">Live class <b>Data Storytelling</b> starts in 3 hours.</span><span class="text-xs text-slate2">Today, 1:40 PM</span></span>
+                  </a>
+                  <a href="#" class="flex gap-3 px-3 py-3 hover:bg-ink/[0.03] rounded-xl">
+                    <span class="w-9 h-9 rounded-full bg-ink/10 text-ink flex items-center justify-center shrink-0"><i data-lucide="flame" class="w-4 h-4"></i></span>
+                    <span class="min-w-0"><span class="text-sm block leading-snug">You're on a 7-day streak — keep it going!</span><span class="text-xs text-slate2">Yesterday</span></span>
+                  </a>
+                </div>
+                <a href="#" class="block text-center text-sm font-semibold text-teal py-2.5 hover:bg-ink/[0.03] rounded-xl">View all notifications</a>
+              </div>
+            </div>
+            <!-- notifications-end -->
+
+            <!-- profile-menu-start -->
+            <div class="relative pl-1.5 sm:ml-1 border-l border-ink/10">
+              <button id="profile-btn" aria-expanded="false" class="flex items-center gap-2.5 pl-2.5 sm:pl-3 py-1.5 pr-1.5 sm:pr-2 rounded-full hover:bg-ink/5 transition-colors">
+                <img src="https://i.pravatar.cc/80?img=47" alt="Aisha Rahman" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover">
+                <span class="hidden sm:block text-left leading-tight">
+                  <span class="block text-sm font-semibold">Aisha Rahman</span>
+                  <span class="block text-xs text-slate2">Pro learner</span>
+                </span>
+                <i data-lucide="chevron-down" class="w-4 h-4 hidden sm:block text-slate2"></i>
+              </button>
+              <div id="profile-panel" class="dropdown-panel absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-cardHover border border-ink/5 p-2 z-40">
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i data-lucide="user" class="w-4 h-4 text-slate2"></i> My profile</a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i data-lucide="award" class="w-4 h-4 text-slate2"></i> Certificates</a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i data-lucide="settings" class="w-4 h-4 text-slate2"></i> Account settings</a>
+                <div class="h-px bg-ink/5 my-1.5"></div>
+                <a href="login.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-coral/10 text-sm font-medium text-coral"><i data-lucide="log-out" class="w-4 h-4"></i> Log out</a>
+              </div>
+            </div>
+            <!-- profile-menu-end -->
+          </div>
+        </div>
+      </header>
+      <!-- dashboard-header-end -->
+      <main id="top" class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6 lg:space-y-8 max-w-[1600px] w-full mx-auto">
+        <!-- welcome-banner-start -->
+        <section class="rounded-2xl lg:rounded-xl2 bg-gradient-to-br from-teal to-teal-dark text-paper p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+          <div class="absolute inset-0 path-dots-light opacity-40 [mask-image:radial-gradient(ellipse_70%_100%_at_90%_10%,black,transparent)]"></div>
+          <div class="relative flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10 justify-between">
+            <div class="max-w-lg">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper/15 text-xs font-mono-tag font-medium">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-amber"></i> 7-day learning streak
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight mt-4 leading-tight">Welcome back, Aisha 👋</h2>
+              <p class="text-sm sm:text-base text-paper/80 mt-2.5 leading-relaxed">You're 68% through <b>UI/UX Fundamentals</b>. Pick up right where you left off — Module 5: Prototyping in the browser.</p>
+              <a href="#continue-learning" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-amber text-ink font-semibold text-sm hover:bg-white transition-colors">
+                Resume learning <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+            <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28">
+                <svg class="ring-progress w-full h-full -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(246,243,236,0.2)" stroke-width="9" />
+                  <circle class="ring-fill" data-progress="68" cx="50" cy="50" r="42" fill="none" stroke="#F2A93B" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" />
+                </svg>
+                <span class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-display font-bold text-xl sm:text-2xl leading-none">68%</span>
+                  <span class="text-[10px] text-paper/70 mt-1 font-mono-tag">OVERALL</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- welcome-banner-end -->
+
+        <!-- stats-cards-start -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+
+          <div class="lift bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-teal/10 text-teal flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+              <span class="text-xs font-mono-tag text-teal font-semibold flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +2</span>
+            </div>
+            <p class="font-display font-bold text-2xl sm:text-3xl mt-4">12</p>
+            <p class="text-xs sm:text-sm text-ink/60 mt-0.5">Enrolled courses</p>
+          </div>
+
+          <div class="lift bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-amber/15 text-amber-dark flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5"></i></span>
+              <span class="text-xs font-mono-tag text-teal font-semibold flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +1</span>
+            </div>
+            <p class="font-display font-bold text-2xl sm:text-3xl mt-4">7</p>
+            <p class="text-xs sm:text-sm text-ink/60 mt-0.5">Completed</p>
+          </div>
+
+          <div class="lift bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-coral/10 text-coral flex items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i></span>
+              <span class="text-xs font-mono-tag text-slate2 font-semibold">this year</span>
+            </div>
+            <p class="font-display font-bold text-2xl sm:text-3xl mt-4">5</p>
+            <p class="text-xs sm:text-sm text-ink/60 mt-0.5">Certificates earned</p>
+          </div>
+
+          <div class="lift bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card">
+            <div class="flex items-center justify-between">
+              <span class="w-10 h-10 rounded-xl bg-ink/10 text-ink flex items-center justify-center"><i data-lucide="clock" class="w-5 h-5"></i></span>
+              <span class="text-xs font-mono-tag text-teal font-semibold flex items-center gap-0.5"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +6h</span>
+            </div>
+            <p class="font-display font-bold text-2xl sm:text-3xl mt-4">142h</p>
+            <p class="text-xs sm:text-sm text-ink/60 mt-0.5">Learning hours</p>
+          </div>
+
+        </section>
+        <!-- stats-cards-end -->
+
+        <!-- main-grid-start -->
+        <div class="grid lg:grid-cols-3 gap-6">
+
+          <!-- left-column-start -->
+          <div class="lg:col-span-2 space-y-6">
+
+            <!-- continue-learning-start -->
+            <section id="continue-learning" class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">Pick up where you left off</p>
+                  <h3 class="font-display font-bold text-lg sm:text-xl tracking-tight">Continue learning</h3>
+                </div>
+                <a href="courses.html" class="text-sm font-semibold text-teal hover:underline hidden sm:block">View all</a>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row gap-4 p-3 rounded-2xl hover:bg-ink/[0.025] transition-colors">
+                  <img src="https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=200&h=140&fit=crop" alt="" class="w-full sm:w-32 h-32 sm:h-20 object-cover rounded-xl shrink-0">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-[11px] font-mono-tag text-teal font-semibold">DESIGN · MODULE 5 OF 8</p>
+                    <h4 class="font-display font-semibold text-base mt-0.5 truncate">UI/UX Fundamentals</h4>
+                    <div class="flex items-center gap-3 mt-2.5">
+                      <div class="progress-track flex-1"><div class="progress-fill" data-progress="68"></div></div>
+                      <span class="text-xs font-mono-tag font-semibold text-ink/70 shrink-0">68%</span>
+                    </div>
+                  </div>
+                  <a href="course-details.html" class="self-center px-4 py-2 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-teal transition-colors shrink-0 text-center">Resume</a>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 p-3 rounded-2xl hover:bg-ink/[0.025] transition-colors">
+                  <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=200&h=140&fit=crop" alt="" class="w-full sm:w-32 h-32 sm:h-20 object-cover rounded-xl shrink-0">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-[11px] font-mono-tag text-amber-dark font-semibold">DEVELOPMENT · MODULE 3 OF 10</p>
+                    <h4 class="font-display font-semibold text-base mt-0.5 truncate">Advanced React Patterns</h4>
+                    <div class="flex items-center gap-3 mt-2.5">
+                      <div class="progress-track flex-1"><div class="progress-fill amber" data-progress="34"></div></div>
+                      <span class="text-xs font-mono-tag font-semibold text-ink/70 shrink-0">34%</span>
+                    </div>
+                  </div>
+                  <a href="course-details.html" class="self-center px-4 py-2 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-teal transition-colors shrink-0 text-center">Resume</a>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 p-3 rounded-2xl hover:bg-ink/[0.025] transition-colors">
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=140&fit=crop" alt="" class="w-full sm:w-32 h-32 sm:h-20 object-cover rounded-xl shrink-0">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-[11px] font-mono-tag text-coral font-semibold">DATA · MODULE 2 OF 9</p>
+                    <h4 class="font-display font-semibold text-base mt-0.5 truncate">Data Storytelling with Python</h4>
+                    <div class="flex items-center gap-3 mt-2.5">
+                      <div class="progress-track flex-1"><div class="progress-fill coral" data-progress="18"></div></div>
+                      <span class="text-xs font-mono-tag font-semibold text-ink/70 shrink-0">18%</span>
+                    </div>
+                  </div>
+                  <a href="course-details.html" class="self-center px-4 py-2 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-teal transition-colors shrink-0 text-center">Resume</a>
+                </div>
+              </div>
+            </section>
+            <!-- continue-learning-end -->
+
+            <!-- recently-viewed-start -->
+            <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">Jump back in</p>
+                  <h3 class="font-display font-bold text-lg sm:text-xl tracking-tight">Recently viewed courses</h3>
+                </div>
+              </div>
+
+              <div class="flex gap-4 overflow-x-auto no-scrollbar -mx-1 px-1 pb-1">
+                <a href="course-details.html" class="snap-card lift shrink-0 w-56 bg-paper2/60 rounded-2xl overflow-hidden border border-ink/5">
+                  <div class="img-zoom h-32 overflow-hidden"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=300&h=180&fit=crop" alt="" class="w-full h-full object-cover"></div>
+                  <div class="p-3.5">
+                    <p class="text-[10px] font-mono-tag text-teal font-semibold">BUSINESS</p>
+                    <h4 class="font-display font-semibold text-sm mt-1 leading-snug">Brand Strategy Foundations</h4>
+                    <p class="text-xs text-slate2 mt-1.5 flex items-center gap-1"><i data-lucide="history" class="w-3 h-3"></i> Viewed 3h ago</p>
+                  </div>
+                </a>
+                <a href="course-details.html" class="snap-card lift shrink-0 w-56 bg-paper2/60 rounded-2xl overflow-hidden border border-ink/5">
+                  <div class="img-zoom h-32 overflow-hidden"><img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=300&h=180&fit=crop" alt="" class="w-full h-full object-cover"></div>
+                  <div class="p-3.5">
+                    <p class="text-[10px] font-mono-tag text-amber-dark font-semibold">DATA</p>
+                    <h4 class="font-display font-semibold text-sm mt-1 leading-snug">SQL for Analysts</h4>
+                    <p class="text-xs text-slate2 mt-1.5 flex items-center gap-1"><i data-lucide="history" class="w-3 h-3"></i> Viewed yesterday</p>
+                  </div>
+                </a>
+                <a href="course-details.html" class="snap-card lift shrink-0 w-56 bg-paper2/60 rounded-2xl overflow-hidden border border-ink/5">
+                  <div class="img-zoom h-32 overflow-hidden"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=300&h=180&fit=crop" alt="" class="w-full h-full object-cover"></div>
+                  <div class="p-3.5">
+                    <p class="text-[10px] font-mono-tag text-coral font-semibold">DESIGN</p>
+                    <h4 class="font-display font-semibold text-sm mt-1 leading-snug">Motion Design Basics</h4>
+                    <p class="text-xs text-slate2 mt-1.5 flex items-center gap-1"><i data-lucide="history" class="w-3 h-3"></i> Viewed 2 days ago</p>
+                  </div>
+                </a>
+                <a href="course-details.html" class="snap-card lift shrink-0 w-56 bg-paper2/60 rounded-2xl overflow-hidden border border-ink/5">
+                  <div class="img-zoom h-32 overflow-hidden"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300&h=180&fit=crop" alt="" class="w-full h-full object-cover"></div>
+                  <div class="p-3.5">
+                    <p class="text-[10px] font-mono-tag text-teal font-semibold">MARKETING</p>
+                    <h4 class="font-display font-semibold text-sm mt-1 leading-snug">Growth Marketing 101</h4>
+                    <p class="text-xs text-slate2 mt-1.5 flex items-center gap-1"><i data-lucide="history" class="w-3 h-3"></i> Viewed 4 days ago</p>
+                  </div>
+                </a>
+              </div>
+            </section>
+            <!-- recently-viewed-end -->
+
+            <!-- certificates-start -->
+            <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">Proof of work</p>
+                  <h3 class="font-display font-bold text-lg sm:text-xl tracking-tight">Certificates</h3>
+                </div>
+                <a href="#" class="text-sm font-semibold text-teal hover:underline hidden sm:block">View all</a>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="lift flex items-center gap-4 p-4 rounded-2xl border border-ink/5 bg-paper2/50">
+                  <span class="w-12 h-12 rounded-xl bg-ink text-amber flex items-center justify-center shrink-0"><i data-lucide="award" class="w-6 h-6"></i></span>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">UX Research Essentials</h4>
+                    <p class="text-xs text-slate2 mt-0.5">Issued Jun 12, 2026</p>
+                  </div>
+                  <button aria-label="Download certificate" class="p-2 rounded-lg hover:bg-ink/5 shrink-0"><i data-lucide="download" class="w-4 h-4"></i></button>
+                </div>
+                <div class="lift flex items-center gap-4 p-4 rounded-2xl border border-ink/5 bg-paper2/50">
+                  <span class="w-12 h-12 rounded-xl bg-ink text-amber flex items-center justify-center shrink-0"><i data-lucide="award" class="w-6 h-6"></i></span>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">Front-End Foundations</h4>
+                    <p class="text-xs text-slate2 mt-0.5">Issued May 2, 2026</p>
+                  </div>
+                  <button aria-label="Download certificate" class="p-2 rounded-lg hover:bg-ink/5 shrink-0"><i data-lucide="download" class="w-4 h-4"></i></button>
+                </div>
+                <div class="lift flex items-center gap-4 p-4 rounded-2xl border border-ink/5 bg-paper2/50">
+                  <span class="w-12 h-12 rounded-xl bg-ink text-amber flex items-center justify-center shrink-0"><i data-lucide="award" class="w-6 h-6"></i></span>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">Copywriting for Product</h4>
+                    <p class="text-xs text-slate2 mt-0.5">Issued Mar 18, 2026</p>
+                  </div>
+                  <button aria-label="Download certificate" class="p-2 rounded-lg hover:bg-ink/5 shrink-0"><i data-lucide="download" class="w-4 h-4"></i></button>
+                </div>
+                <div class="lift flex items-center gap-4 p-4 rounded-2xl border border-dashed border-ink/15 justify-center text-center">
+                  <a href="courses.html" class="text-sm font-semibold text-teal flex flex-col items-center gap-1.5 py-1">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i> Earn your next one
+                  </a>
+                </div>
+              </div>
+            </section>
+            <!-- certificates-end -->
+
+          </div>
+          <!-- left-column-end -->
+
+          <!-- right-column-start -->
+          <div class="space-y-6">
+
+            <!-- learning-progress-start -->
+            <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="mb-5">
+                <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">This week</p>
+                <h3 class="font-display font-bold text-lg tracking-tight">Learning progress</h3>
+              </div>
+
+              <div class="flex items-end justify-between gap-2 h-32 sm:h-36">
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:35%" data-h="35"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">M</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:55%" data-h="55"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">T</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:20%" data-h="20"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">W</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:80%" data-h="80"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">T</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:45%" data-h="45"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">F</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar" style="height:65%" data-h="65"></div>
+                  <span class="text-[10px] font-mono-tag text-slate2">S</span>
+                </div>
+                <div class="flex-1 flex flex-col items-center justify-end h-full gap-2">
+                  <div class="week-bar today" style="height:92%" data-h="92"></div>
+                  <span class="text-[10px] font-mono-tag text-ink font-semibold">S</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between mt-5 pt-4 border-t border-ink/5">
+                <p class="text-xs text-ink/60">Total this week</p>
+                <p class="font-display font-bold text-sm">11h 20m <span class="text-teal text-xs font-semibold">↑ 18%</span></p>
+              </div>
+            </section>
+            <!-- learning-progress-end -->
+
+            <!-- upcoming-classes-start -->
+            <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="mb-5">
+                <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">Don't miss out</p>
+                <h3 class="font-display font-bold text-lg tracking-tight">Upcoming classes</h3>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex gap-3.5 p-3 rounded-xl hover:bg-ink/[0.025] transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-amber/15 text-amber-dark flex flex-col items-center justify-center shrink-0 font-mono-tag leading-none">
+                    <span class="text-[10px]">JUL</span><span class="text-base font-bold">16</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">Data Storytelling — Live Q&amp;A</h4>
+                    <p class="text-xs text-slate2 mt-0.5">4:30 PM · with Priya Nair</p>
+                  </div>
+                </div>
+                <div class="flex gap-3.5 p-3 rounded-xl hover:bg-ink/[0.025] transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-teal/10 text-teal flex flex-col items-center justify-center shrink-0 font-mono-tag leading-none">
+                    <span class="text-[10px]">JUL</span><span class="text-base font-bold">18</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">React Patterns — Code Review</h4>
+                    <p class="text-xs text-slate2 mt-0.5">11:00 AM · with Marcus Webb</p>
+                  </div>
+                </div>
+                <div class="flex gap-3.5 p-3 rounded-xl hover:bg-ink/[0.025] transition-colors">
+                  <div class="w-12 h-12 rounded-xl bg-coral/10 text-coral flex flex-col items-center justify-center shrink-0 font-mono-tag leading-none">
+                    <span class="text-[10px]">JUL</span><span class="text-base font-bold">21</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display font-semibold text-sm truncate">UI/UX Fundamentals — Studio</h4>
+                    <p class="text-xs text-slate2 mt-0.5">2:00 PM · with Sofia Chen</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#" class="mt-4 flex items-center justify-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+                View full schedule <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </section>
+            <!-- upcoming-classes-end -->
+
+            <!-- recent-activity-start -->
+            <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+              <div class="mb-5">
+                <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1">Log</p>
+                <h3 class="font-display font-bold text-lg tracking-tight">Recent activity</h3>
+              </div>
+
+              <div class="space-y-5">
+                <div class="timeline-item">
+                  <span class="timeline-dot bg-teal"></span>
+                  <p class="text-sm leading-snug"><b>Completed</b> Module 4 in UI/UX Fundamentals</p>
+                  <p class="text-xs text-slate2 mt-0.5">Today, 11:20 AM</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-dot bg-amber"></span>
+                  <p class="text-sm leading-snug"><b>Submitted</b> project brief for peer review</p>
+                  <p class="text-xs text-slate2 mt-0.5">Yesterday, 6:05 PM</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-dot bg-coral"></span>
+                  <p class="text-sm leading-snug"><b>Earned</b> the UX Research Essentials certificate</p>
+                  <p class="text-xs text-slate2 mt-0.5">Jun 12, 2026</p>
+                </div>
+                <div class="timeline-item">
+                  <span class="timeline-dot bg-ink"></span>
+                  <p class="text-sm leading-snug"><b>Enrolled</b> in Data Storytelling with Python</p>
+                  <p class="text-xs text-slate2 mt-0.5">Jun 6, 2026</p>
+                </div>
+              </div>
+            </section>
+            <!-- recent-activity-end -->
+
+          </div>
+          <!-- right-column-end -->
+
+        </div>
+        <!-- main-grid-end -->
+
+      </main>
+    </div>
+    <!-- main-column-end -->
+  </div>
+  <!-- bootstrap-js-link -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Tailwind-js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.js"></script>
+  <!-- Lucide-icons-cdn-link -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- mockData-js-start -->
+  <script src="mockData/mockData.js"></script>
+  <!-- custom-js-start -->
+  <script src="assets/js/custom.js"></script>
+</body>
+
+</html>

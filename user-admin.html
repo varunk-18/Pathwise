@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management — Pathwise Admin</title>
+  <meta name="description" content="Manage learners, instructors and admins on Pathwise.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <!-- custom-css-link -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- favicon-link -->
+  <link rel="icon" type="image/x-icon" href="assets/image/favicon.svg">
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="flex min-h-screen">
+    <div id="sidebar-overlay"
+      class="dash-overlay fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-40 lg:hidden opacity-0 invisible pointer-events-none">
+    </div>
+    <!-- sidebar-start -->
+    <aside id="sidebar"
+      class="dash-sidebar closed fixed lg:sticky top-0 left-0 h-screen w-72 shrink-0 bg-ink text-paper/85 flex flex-col z-50 lg:z-30">
+      <div class="flex items-center justify-between px-6 h-16 lg:h-20 border-b border-paper/10 shrink-0">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-lg bg-paper flex items-center justify-center"><i data-lucide="route"
+              class="w-5 h-5 text-ink"></i></span>
+          <span class="font-display font-bold text-xl tracking-tight text-paper">Pathwise</span>
+        </a>
+        <button id="sidebar-close" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg hover:bg-paper/10"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto no-scrollbar px-6 py-6 space-y-1 font-medium text-sm">
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 px-3">Admin</p>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i> Dashboard</a>
+        <a href="course-management.html"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="book-open" class="w-[18px] h-[18px]"></i> Courses</a>
+        <a href="#top" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-xl"><i
+            data-lucide="users-round" class="w-[18px] h-[18px]"></i> Users</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i> Instructors</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="shapes" class="w-[18px] h-[18px]"></i> Categories</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="credit-card" class="w-[18px] h-[18px]"></i> Payments</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i> Reports</a>
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 mt-6 px-3">Account</p>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="settings" class="w-[18px] h-[18px]"></i> Settings</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="circle-help" class="w-[18px] h-[18px]"></i> Help &amp; Support</a>
+      </nav>
+
+      <div class="p-4 shrink-0 border-t border-paper/10">
+        <div class="rounded-2xl bg-paper/5 p-3.5 flex items-center gap-3">
+          <img src="https://i.pravatar.cc/80?img=13" alt="Devon Park"
+            class="w-10 h-10 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-paper truncate">Devon Park</p>
+            <p class="text-xs text-paper/50 truncate">Content admin</p>
+          </div>
+          <a href="login.html" aria-label="Log out" class="ml-auto p-2 rounded-lg hover:bg-paper/10 shrink-0"><i
+              data-lucide="log-out" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </aside>
+    <!-- sidebar-end -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- header-start -->
+      <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-ink/5">
+        <div class="flex items-center gap-3 sm:gap-4 h-16 lg:h-20 px-4 sm:px-6 lg:px-8">
+          <button id="sidebar-open" aria-label="Open menu"
+            class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-ink/5 shrink-0"><i data-lucide="menu"
+              class="w-6 h-6"></i></button>
+          <div>
+            <p class="font-mono-tag text-[10px] tracking-widest uppercase text-teal font-semibold hidden sm:block">Admin
+            </p>
+            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight leading-tight">User Management</h1>
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
+            <div class="relative">
+              <button data-menu-toggle="notif-panel" aria-label="Notifications"
+                class="relative p-2.5 rounded-full hover:bg-ink/5 transition-colors">
+                <i data-lucide="bell" class="w-5 h-5"></i><span class="badge-dot"></span>
+              </button>
+              <div id="notif-panel"
+                class="dropdown-panel absolute right-0 mt-2 w-72 max-w-[85vw] bg-white rounded-2xl shadow-cardHover border border-ink/5 p-3 z-40 text-sm">
+                <p class="font-display font-semibold text-sm mb-2 px-1">Notifications</p>
+                <p class="text-ink/60 px-1 py-2">2 new instructor applications to review.</p>
+              </div>
+            </div>
+            <div class="relative pl-1.5 sm:ml-1 border-l border-ink/10">
+              <button data-menu-toggle="profile-panel"
+                class="flex items-center gap-2.5 pl-2.5 sm:pl-3 py-1.5 pr-1.5 sm:pr-2 rounded-full hover:bg-ink/5 transition-colors">
+                <img src="https://i.pravatar.cc/80?img=13" alt="Devon Park"
+                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover">
+                <span class="hidden sm:block text-left leading-tight"><span class="block text-sm font-semibold">Devon
+                    Park</span><span class="block text-xs text-slate2">Content admin</span></span>
+                <i data-lucide="chevron-down" class="w-4 h-4 hidden sm:block text-slate2"></i>
+              </button>
+              <div id="profile-panel"
+                class="dropdown-panel absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-cardHover border border-ink/5 p-2 z-40">
+                <a href="#"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i
+                    data-lucide="user" class="w-4 h-4 text-slate2"></i> My profile</a>
+                <a href="#"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i
+                    data-lucide="settings" class="w-4 h-4 text-slate2"></i> Settings</a>
+                <div class="h-px bg-ink/5 my-1.5"></div>
+                <a href="login.html"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-coral/10 text-sm font-medium text-coral"><i
+                    data-lucide="log-out" class="w-4 h-4"></i> Log out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- header-end -->
+      <main id="top" class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6 max-w-[1600px] w-full mx-auto">
+        <!-- page-heading + tabs start -->
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1.5">People on
+                Pathwise</p>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">Users</h2>
+              <p class="text-sm text-ink/60 mt-1">Manage learners, instructors and admins in one place.</p>
+            </div>
+            <button onclick="openUserModal()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-paper font-semibold text-sm hover:bg-teal transition-colors shrink-0">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Add user
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 bg-white border border-ink/10 rounded-full p-1 w-fit">
+            <button id="tab-listing-btn"
+              class="tab-btn active px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2"><i
+                data-lucide="table" class="w-4 h-4"></i> User listing</button>
+            <button id="tab-profile-btn"
+              class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2"><i
+                data-lucide="id-card" class="w-4 h-4"></i> User profile</button>
+          </div>
+        </div>
+        <!-- page-heading + tabs end -->
+        <!-- ------------ tab-listin-start ------------ -->
+        <div id="tab-listing">
+          <!-- stats-strip-start -->
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 mb-6">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-ink/10 text-ink flex items-center justify-center shrink-0"><i
+                  data-lucide="users-round" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <p id="stat-total" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+                <p class="text-xs text-ink/60 mt-1">Total users</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i
+                  data-lucide="user-check" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <p id="stat-active" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+                <p class="text-xs text-ink/60 mt-1">Active</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+              <span
+                class="w-11 h-11 rounded-xl bg-amber/15 text-amber-dark flex items-center justify-center shrink-0"><i
+                  data-lucide="graduation-cap" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <p id="stat-instructors" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+                <p class="text-xs text-ink/60 mt-1">Instructors</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-coral/10 text-coral flex items-center justify-center shrink-0"><i
+                  data-lucide="user-x" class="w-5 h-5"></i></span>
+              <div class="min-w-0">
+                <p id="stat-inactive" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+                <p class="text-xs text-ink/60 mt-1">Inactive / suspended</p>
+              </div>
+            </div>
+          </section>
+          <!-- stats-strip-end -->
+
+          <!-- toolbar-start -->
+          <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-4 sm:p-5 mb-6">
+            <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+              <label class="relative flex-1 min-w-[200px]">
+                <span class="sr-only">Search users</span>
+                <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate2"></i>
+                <input id="search-input" type="text" placeholder="Search by name or email..."
+                  class="w-full pl-10 pr-3 py-2.5 rounded-full bg-paper2/60 border border-ink/10 text-sm placeholder:text-slate2 outline-none focus:border-teal focus:ring-1 focus:ring-teal transition">
+              </label>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <!-- filter dropdown -->
+                <div class="relative">
+                  <button data-menu-toggle="filter-panel"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paper2/60 border border-ink/10 text-sm font-medium hover:border-ink/20 transition-colors">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Filter
+                    <span id="filter-count"
+                      class="hidden w-4 h-4 rounded-full bg-amber text-ink text-[10px] font-bold items-center justify-center">0</span>
+                  </button>
+                  <div id="filter-panel"
+                    class="dropdown-panel absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-cardHover border border-ink/5 p-4 z-40">
+                    <p class="text-xs font-semibold text-ink/70 mb-2">Role</p>
+                    <div class="space-y-1.5 mb-4">
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-role" value="Student"> Student</label>
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-role" value="Instructor"> Instructor</label>
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-role" value="Admin"> Admin</label>
+                    </div>
+                    <p class="text-xs font-semibold text-ink/70 mb-2">Status</p>
+                    <div class="space-y-1.5 mb-4">
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-status" value="Active"> Active</label>
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-status" value="Inactive"> Inactive</label>
+                      <label class="flex items-center gap-2.5 text-sm"><input type="checkbox"
+                          class="checkbox filter-status" value="Suspended"> Suspended</label>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1 border-t border-ink/5">
+                      <button onclick="resetFilters()"
+                        class="flex-1 px-3 py-2 rounded-full text-xs font-semibold border border-ink/15 hover:bg-ink/5 transition-colors mt-3">Reset</button>
+                      <button onclick="applyFilters()"
+                        class="flex-1 px-3 py-2 rounded-full text-xs font-semibold bg-ink text-paper hover:bg-teal transition-colors mt-3">Apply</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- export dropdown -->
+                <div class="relative">
+                  <button data-menu-toggle="export-panel"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-paper2/60 border border-ink/10 text-sm font-medium hover:border-ink/20 transition-colors">
+                    <i data-lucide="download" class="w-4 h-4"></i> Export
+                  </button>
+                  <div id="export-panel"
+                    class="dropdown-panel absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-cardHover border border-ink/5 p-1.5 z-40">
+                    <button onclick="exportUsers('CSV')"
+                      class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium text-left"><i
+                        data-lucide="file-spreadsheet" class="w-4 h-4 text-slate2"></i> Export as CSV</button>
+                    <button onclick="exportUsers('PDF')"
+                      class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium text-left"><i
+                        data-lucide="file-text" class="w-4 h-4 text-slate2"></i> Export as PDF</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- toolbar-end -->
+
+          <!-- table-start -->
+          <section class="bg-white rounded-2xl border border-ink/5 shadow-card overflow-hidden">
+            <div class="table-scroll">
+              <table class="admin-table w-full text-sm">
+                <thead>
+                  <tr class="text-left bg-paper2/50">
+                    <th class="min-w-[220px]">Name</th>
+                    <th class="col-email">Email</th>
+                    <th class="col-mobile">Mobile number</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th class="col-join">Join date</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+          <!-- table-end -->
+
+          <!-- pagination-start -->
+          <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-ink/60 pt-4">
+            <p id="results-count">Showing all users</p>
+            <div class="flex items-center gap-1.5">
+              <button
+                class="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center hover:bg-ink/5 transition-colors"
+                disabled><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+              <span
+                class="w-9 h-9 rounded-full bg-ink text-paper flex items-center justify-center font-semibold text-xs">1</span>
+              <button
+                class="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center hover:bg-ink/5 transition-colors"
+                disabled><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <!-- pagination-end -->
+
+        </div>
+        <!-- ------------ tab listing-end ------------ -->
+        <!-- ------------ tab-profile-start ------------ -->
+        <div id="tab-profile" class="hidden space-y-6">
+
+          <button onclick="switchTab('listing')"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to user listing
+          </button>
+
+          <!-- profile-card-start -->
+          <section
+            class="rounded-2xl lg:rounded-xl2 bg-gradient-to-br from-ink to-inkdeep text-paper p-6 sm:p-8 relative overflow-hidden">
+            <div
+              class="absolute inset-0 path-dots-light opacity-30 [mask-image:radial-gradient(ellipse_70%_100%_at_90%_10%,black,transparent)]">
+            </div>
+            <div class="relative flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+              <div class="flex items-center gap-4 sm:gap-5">
+                <img id="p-avatar" src="" alt=""
+                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-4 ring-paper/10 shrink-0">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span id="p-role" class="role-badge"></span>
+                    <span id="p-status" class="status-badge"></span>
+                  </div>
+                  <h2 id="p-name" class="font-display font-bold text-xl sm:text-2xl tracking-tight truncate"></h2>
+                  <p class="text-sm text-paper/70 mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <span id="p-email" class="flex items-center gap-1.5"><i data-lucide="mail"
+                        class="w-3.5 h-3.5"></i></span>
+                    <span id="p-mobile" class="flex items-center gap-1.5"><i data-lucide="phone"
+                        class="w-3.5 h-3.5"></i></span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="openUserModal(currentProfileId)"
+                  class="px-4 py-2.5 rounded-full bg-paper/10 hover:bg-paper/20 text-sm font-semibold transition-colors flex items-center gap-2"><i
+                    data-lucide="pencil" class="w-4 h-4"></i> Edit</button>
+                <button onclick="showToast('Message sent')"
+                  class="px-4 py-2.5 rounded-full bg-paper/10 hover:bg-paper/20 text-sm font-semibold transition-colors flex items-center gap-2"><i
+                    data-lucide="message-circle" class="w-4 h-4"></i> Message</button>
+                <button onclick="openDeleteModal(currentProfileId)"
+                  class="px-4 py-2.5 rounded-full bg-coral/90 hover:bg-coral text-sm font-semibold transition-colors flex items-center gap-2"><i
+                    data-lucide="trash-2" class="w-4 h-4"></i> Delete</button>
+              </div>
+            </div>
+
+            <div class="relative grid grid-cols-3 gap-3 mt-7 pt-6 border-t border-paper/10 max-w-md">
+              <div>
+                <p id="p-courses-count" class="font-display font-bold text-lg sm:text-xl">–</p>
+                <p class="text-[11px] text-paper/60 mt-0.5">Enrolled courses</p>
+              </div>
+              <div>
+                <p id="p-certs-count" class="font-display font-bold text-lg sm:text-xl">–</p>
+                <p class="text-[11px] text-paper/60 mt-0.5">Certificates</p>
+              </div>
+              <div>
+                <p id="p-joined" class="font-display font-bold text-lg sm:text-xl">–</p>
+                <p class="text-[11px] text-paper/60 mt-0.5">Member since</p>
+              </div>
+            </div>
+          </section>
+          <!-- profile-card-end -->
+
+          <div class="grid lg:grid-cols-3 gap-6">
+
+            <!-- left / wide column -->
+            <div class="lg:col-span-2 space-y-6">
+
+              <!-- enrolled-courses-start -->
+              <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+                <h3 class="font-display font-bold text-lg tracking-tight mb-4">Enrolled courses</h3>
+                <div id="p-courses-list" class="space-y-4"></div>
+              </section>
+              <!-- enrolled-courses-end -->
+
+              <!-- certificates-start -->
+              <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+                <h3 class="font-display font-bold text-lg tracking-tight mb-4">Certificates</h3>
+                <div id="p-certs-list" class="grid sm:grid-cols-2 gap-4"></div>
+              </section>
+              <!-- certificates-end -->
+
+            </div>
+
+            <!-- right / narrow column -->
+            <div class="space-y-6">
+
+              <!-- personal-info-start -->
+              <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+                <h3 class="font-display font-bold text-lg tracking-tight mb-4">Personal information</h3>
+                <dl id="p-personal-info" class="space-y-3.5 text-sm"></dl>
+              </section>
+              <!-- personal-info-end -->
+
+              <!-- account-info-start -->
+              <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+                <h3 class="font-display font-bold text-lg tracking-tight mb-4">Account information</h3>
+                <dl id="p-account-info" class="space-y-3.5 text-sm"></dl>
+              </section>
+              <!-- account-info-end -->
+
+              <!-- recent-activity-start -->
+              <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-5 sm:p-6">
+                <h3 class="font-display font-bold text-lg tracking-tight mb-4">Recent activity</h3>
+                <div id="p-activity-list" class="space-y-5"></div>
+              </section>
+              <!-- recent-activity-end -->
+
+            </div>
+          </div>
+        </div>
+        <!-- ------------ tab-profile-end ------------ -->
+      </main>
+    </div>
+  </div>
+
+  <!-- -----Add/Edit-modal-start------ -->
+  <div id="user-modal"
+    class="modal-wrap modal-hidden fixed inset-0 z-[70] flex items-start sm:items-center justify-center p-3 sm:p-6">
+    <div class="modal-backdrop bg-ink/50 backdrop-blur-sm" onclick="closeUserModal()"></div>
+
+    <div
+      class="modal-panel w-full max-w-2xl rounded-2xl sm:rounded-xl2 shadow-cardHover flex flex-col max-h-[92vh] mt-4 sm:mt-0">
+
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-5 border-b border-ink/5 shrink-0">
+        <div>
+          <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1"
+            id="modal-eyebrow">New user</p>
+          <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl tracking-tight">Add a new user</h3>
+        </div>
+        <button onclick="closeUserModal()" aria-label="Close" class="p-2 rounded-full hover:bg-ink/5 shrink-0"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form id="user-form" onsubmit="return false;" class="overflow-y-auto px-5 sm:px-7 py-6 space-y-7">
+
+        <!-- avatar -->
+        <div class="flex items-center gap-5">
+          <div id="avatar-dropzone" class="avatar-dropzone flex items-center justify-center shrink-0">
+            <input id="avatar-input" type="file" accept="image/*" class="hidden">
+            <i id="avatar-placeholder-icon" data-lucide="camera" class="w-5 h-5 text-slate2"></i>
+            <img id="avatar-preview" class="hidden absolute inset-0 w-full h-full object-cover" alt="Avatar preview">
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Profile photo</p>
+            <p class="text-xs text-ink/50 mt-0.5">Click the circle to upload a photo. PNG or JPG.</p>
+          </div>
+        </div>
+
+        <!-- Personal information -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-teal/10 text-teal"><i data-lucide="user-round" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Personal information</h4>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label" for="f-name">Full name</label>
+              <input id="f-name" type="text" class="form-input" placeholder="e.g. Aisha Rahman" required>
+            </div>
+            <div>
+              <label class="form-label" for="f-email">Email address</label>
+              <input id="f-email" type="email" class="form-input" placeholder="name@email.com">
+            </div>
+            <div>
+              <label class="form-label" for="f-mobile">Mobile number</label>
+              <input id="f-mobile" type="tel" class="form-input" placeholder="+1 555 012 9482">
+            </div>
+            <div>
+              <label class="form-label" for="f-gender">Gender</label>
+              <select id="f-gender" class="form-select">
+                <option>Female</option>
+                <option>Male</option>
+                <option>Non-binary</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="f-dob">Date of birth</label>
+              <input id="f-dob" type="date" class="form-input">
+            </div>
+            <div>
+              <label class="form-label" for="f-location">Location</label>
+              <input id="f-location" type="text" class="form-input" placeholder="City, Country">
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="f-bio">Short bio</label>
+            <textarea id="f-bio" class="form-textarea" rows="2"
+              placeholder="A line or two about this person"></textarea>
+          </div>
+        </div>
+
+        <!-- Role & access -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-amber/15 text-amber-dark"><i data-lucide="shield-check"
+                class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Role &amp; access</h4>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label" for="f-role">Role</label>
+              <select id="f-role" class="form-select">
+                <option>Student</option>
+                <option>Instructor</option>
+                <option>Admin</option>
+              </select>
+            </div>
+            <div class="flex items-end justify-between gap-4 pb-1">
+              <div>
+                <p class="text-sm font-semibold">Active account</p>
+                <p class="text-xs text-ink/50 mt-0.5">Inactive users can't log in.</p>
+              </div>
+              <div id="status-toggle" class="toggle-switch on" onclick="this.classList.toggle('on')"><span
+                  class="knob"></span></div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="flex items-center justify-between gap-3 px-5 sm:px-7 py-4 border-t border-ink/5 shrink-0">
+        <button type="button" onclick="closeUserModal()"
+          class="px-5 py-2.5 rounded-full font-semibold text-sm border border-ink/15 hover:bg-ink/5 transition-colors">Cancel</button>
+        <button type="button" onclick="saveUser()" id="modal-save-btn"
+          class="px-6 py-2.5 rounded-full font-semibold text-sm bg-ink text-paper hover:bg-teal transition-colors inline-flex items-center gap-2">
+          <i data-lucide="check" class="w-4 h-4"></i> Add user
+        </button>
+      </div>
+
+    </div>
+  </div>
+  <!-- -----Add/Edit-modal-end------ -->
+
+  <!-- -----Delete-modal-start------ -->
+  <div id="delete-modal" class="modal-wrap modal-hidden fixed inset-0 z-[80] flex items-center justify-center p-4">
+    <div class="modal-backdrop bg-ink/50 backdrop-blur-sm" onclick="closeDeleteModal()"></div>
+    <div class="modal-panel w-full max-w-sm rounded-2xl shadow-cardHover p-6 sm:p-7 text-center">
+      <span class="w-14 h-14 rounded-2xl bg-coral/10 text-coral flex items-center justify-center mx-auto"><i
+          data-lucide="user-x" class="w-6 h-6"></i></span>
+      <h3 class="font-display font-bold text-lg mt-4">Delete this user?</h3>
+      <p class="text-sm text-ink/60 mt-2 leading-relaxed">You're about to permanently remove <span id="delete-user-name"
+          class="font-semibold text-ink">this user</span>'s account, enrollments and certificates. This can't be undone.
+      </p>
+      <div class="flex items-center gap-3 mt-6">
+        <button onclick="closeDeleteModal()"
+          class="flex-1 px-4 py-2.5 rounded-full font-semibold text-sm border border-ink/15 hover:bg-ink/5 transition-colors">Cancel</button>
+        <button onclick="confirmDelete()"
+          class="flex-1 px-4 py-2.5 rounded-full font-semibold text-sm bg-coral text-white hover:bg-[#c94a3b] transition-colors">Delete
+          user</button>
+      </div>
+    </div>
+  </div>
+  <!-- -----Delete-modal-start------ -->
+
+  <!-- Toast-start -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-[90] bg-ink text-paper px-5 py-3.5 rounded-2xl shadow-cardHover flex items-center gap-2.5 text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+  <!-- Toast-end -->
+
+  <!-- Tailwind-js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.js"></script>
+  <!-- Lucide-icons-cdn-link -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- custom-js-start -->
+  <script src="assets/js/custom.js"></script>
+
+  <!-- user-management-js-start -->
+  <script>
+    lucide.createIcons();
+
+    /* ---------------- sidebar ---------------- */
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    document.getElementById('sidebar-open')?.addEventListener('click', () => {
+      sidebar.classList.remove('closed'); overlay.classList.remove('opacity-0', 'invisible', 'pointer-events-none'); document.body.classList.add('sidebar-open');
+    });
+    function closeSidebar() { sidebar.classList.add('closed'); overlay.classList.add('opacity-0', 'invisible', 'pointer-events-none'); document.body.classList.remove('sidebar-open'); }
+    document.getElementById('sidebar-close')?.addEventListener('click', closeSidebar);
+    overlay?.addEventListener('click', closeSidebar);
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) closeSidebar(); });
+
+    /* ---------------- mock data ---------------- */
+    let users = [
+      {
+        id: 'u1', name: 'Aisha Rahman', email: 'aisha.rahman@email.com', mobile: '+1 555 011 2233', role: 'Student', status: 'Active', joinDate: '2026-02-14', avatar: 'https://i.pravatar.cc/150?img=47',
+        gender: 'Female', dob: '1998-05-12', location: 'Toronto, Canada', bio: 'Product-minded designer learning to code her own prototypes.',
+        courses: [{ title: 'UI/UX Fundamentals', category: 'Design', thumb: 'https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=200&h=140&fit=crop', progress: 68 },
+        { title: 'Advanced React Patterns', category: 'Development', thumb: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=200&h=140&fit=crop', progress: 34 },
+        { title: 'Data Storytelling with Python', category: 'Data', thumb: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=140&fit=crop', progress: 18 }],
+        certs: [{ title: 'UX Research Essentials', date: 'Jun 12, 2026' }, { title: 'Front-End Foundations', date: 'May 2, 2026' }],
+        activity: [{ text: 'Completed Module 4 in UI/UX Fundamentals', date: 'Today, 11:20 AM', color: 'bg-teal' }, { text: 'Submitted project brief for peer review', date: 'Yesterday, 6:05 PM', color: 'bg-amber' }, { text: 'Earned the UX Research Essentials certificate', date: 'Jun 12, 2026', color: 'bg-coral' }],
+        account: { userId: 'PW-10047', created: 'Feb 14, 2026', lastLogin: 'Today, 9:12 AM', loginMethod: 'Email &amp; password', twoFactor: 'Enabled', plan: 'Pro learner' }
+      },
+
+      {
+        id: 'u2', name: 'Marcus Webb', email: 'marcus.webb@email.com', mobile: '+1 555 044 7781', role: 'Instructor', status: 'Active', joinDate: '2025-01-08', avatar: 'https://i.pravatar.cc/150?img=12',
+        gender: 'Male', dob: '1990-11-03', location: 'Austin, USA', bio: 'Senior front-end engineer teaching production React patterns.',
+        courses: [{ title: 'Advanced React Patterns', category: 'Development', thumb: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=200&h=140&fit=crop', progress: 100 }],
+        certs: [{ title: 'Instructor Certification — Tier 2', date: 'Jan 22, 2025' }],
+        activity: [{ text: 'Published a new lesson in Advanced React Patterns', date: '2 days ago', color: 'bg-teal' }, { text: 'Replied to 6 student questions', date: '3 days ago', color: 'bg-amber' }],
+        account: { userId: 'PW-10012', created: 'Jan 8, 2025', lastLogin: 'Yesterday, 4:40 PM', loginMethod: 'Google SSO', twoFactor: 'Enabled', plan: 'Instructor' }
+      },
+
+      {
+        id: 'u3', name: 'Devon Park', email: 'devon.park@pathwise.com', mobile: '+1 555 099 3321', role: 'Admin', status: 'Active', joinDate: '2024-11-20', avatar: 'https://i.pravatar.cc/150?img=13',
+        gender: 'Non-binary', dob: '1993-02-27', location: 'Remote', bio: 'Runs the content and instructor operations team.',
+        courses: [], certs: [],
+        activity: [{ text: 'Approved 3 new courses for publishing', date: 'Today, 8:05 AM', color: 'bg-teal' }, { text: 'Reviewed instructor application', date: 'Yesterday', color: 'bg-ink' }],
+        account: { userId: 'PW-10001', created: 'Nov 20, 2024', lastLogin: 'Just now', loginMethod: 'Email &amp; password', twoFactor: 'Enabled', plan: 'Admin' }
+      },
+
+      {
+        id: 'u4', name: 'Priya Nair', email: 'priya.nair@email.com', mobile: '+91 98200 11223', role: 'Instructor', status: 'Active', joinDate: '2025-03-02', avatar: 'https://i.pravatar.cc/150?img=32',
+        gender: 'Female', dob: '1988-07-19', location: 'Bengaluru, India', bio: 'Data scientist teaching practical Python and analytics.',
+        courses: [{ title: 'Data Storytelling with Python', category: 'Data', thumb: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=140&fit=crop', progress: 100 }],
+        certs: [{ title: 'Instructor Certification — Tier 1', date: 'Mar 10, 2025' }],
+        activity: [{ text: 'Hosted a live Q&A session', date: 'Today, 4:30 PM', color: 'bg-teal' }],
+        account: { userId: 'PW-10023', created: 'Mar 2, 2025', lastLogin: 'Today, 1:10 PM', loginMethod: 'Email &amp; password', twoFactor: 'Disabled', plan: 'Instructor' }
+      },
+
+      {
+        id: 'u5', name: 'Noah Whitfield', email: 'noah.whitfield@email.com', mobile: '+1 555 022 6614', role: 'Student', status: 'Inactive', joinDate: '2025-09-19', avatar: 'https://i.pravatar.cc/150?img=15',
+        gender: 'Male', dob: '2001-04-08', location: 'Manchester, UK', bio: 'Learning SQL on the side while working in retail ops.',
+        courses: [{ title: 'SQL for Analysts', category: 'Data', thumb: 'https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=200&h=140&fit=crop', progress: 12 }],
+        certs: [],
+        activity: [{ text: 'Enrolled in SQL for Analysts', date: 'Sep 19, 2025', color: 'bg-ink' }, { text: 'Hasn\'t logged in for 43 days', date: '—', color: 'bg-coral' }],
+        account: { userId: 'PW-10055', created: 'Sep 19, 2025', lastLogin: '43 days ago', loginMethod: 'Email &amp; password', twoFactor: 'Disabled', plan: 'Free learner' }
+      },
+
+      {
+        id: 'u6', name: 'Elena Kovac', email: 'elena.kovac@email.com', mobile: '+385 91 234 5678', role: 'Instructor', status: 'Active', joinDate: '2025-05-27', avatar: 'https://i.pravatar.cc/150?img=25',
+        gender: 'Female', dob: '1985-09-30', location: 'Zagreb, Croatia', bio: 'Brand strategist and marketing instructor.',
+        courses: [{ title: 'Brand Strategy Foundations', category: 'Business', thumb: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200&h=140&fit=crop', progress: 100 }, { title: 'Growth Marketing 101', category: 'Marketing', thumb: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=200&h=140&fit=crop', progress: 100 }],
+        certs: [{ title: 'Instructor Certification — Tier 2', date: 'Jun 4, 2025' }],
+        activity: [{ text: 'Updated course materials for Brand Strategy Foundations', date: '4 days ago', color: 'bg-teal' }],
+        account: { userId: 'PW-10031', created: 'May 27, 2025', lastLogin: '2 days ago', loginMethod: 'Google SSO', twoFactor: 'Enabled', plan: 'Instructor' }
+      },
+
+      {
+        id: 'u7', name: 'Sofia Chen', email: 'sofia.chen@email.com', mobile: '+1 555 077 9012', role: 'Instructor', status: 'Suspended', joinDate: '2024-08-14', avatar: 'https://i.pravatar.cc/150?img=44',
+        gender: 'Female', dob: '1991-12-01', location: 'San Francisco, USA', bio: 'Motion and UI design instructor — account under review.',
+        courses: [{ title: 'Motion Design Basics', category: 'Design', thumb: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&h=140&fit=crop', progress: 100 }],
+        certs: [],
+        activity: [{ text: 'Account flagged for content policy review', date: '6 days ago', color: 'bg-coral' }],
+        account: { userId: 'PW-10008', created: 'Aug 14, 2024', lastLogin: '6 days ago', loginMethod: 'Email &amp; password', twoFactor: 'Enabled', plan: 'Instructor' }
+      },
+
+      {
+        id: 'u8', name: 'Liam Osei', email: 'liam.osei@email.com', mobile: '+44 7700 900123', role: 'Student', status: 'Active', joinDate: '2026-06-01', avatar: 'https://i.pravatar.cc/150?img=51',
+        gender: 'Male', dob: '1999-01-22', location: 'London, UK', bio: 'Career-switching into front-end development.',
+        courses: [{ title: 'Front-End Foundations', category: 'Development', thumb: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=200&h=140&fit=crop', progress: 52 }],
+        certs: [],
+        activity: [{ text: 'Enrolled in Front-End Foundations', date: 'Jun 1, 2026', color: 'bg-ink' }],
+        account: { userId: 'PW-10061', created: 'Jun 1, 2026', lastLogin: 'Today, 7:45 AM', loginMethod: 'Email &amp; password', twoFactor: 'Disabled', plan: 'Free learner' }
+      },
+
+      {
+        id: 'u9', name: 'Grace Kim', email: 'grace.kim@email.com', mobile: '+82 10 2345 6789', role: 'Student', status: 'Inactive', joinDate: '2025-12-11', avatar: 'https://i.pravatar.cc/150?img=36',
+        gender: 'Female', dob: '2000-06-15', location: 'Seoul, South Korea', bio: 'Exploring UX research as a second career.',
+        courses: [{ title: 'UX Research Essentials', category: 'Design', thumb: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&h=140&fit=crop', progress: 8 }],
+        certs: [],
+        activity: [{ text: 'Enrolled in UX Research Essentials', date: 'Dec 11, 2025', color: 'bg-ink' }],
+        account: { userId: 'PW-10052', created: 'Dec 11, 2025', lastLogin: '29 days ago', loginMethod: 'Email &amp; password', twoFactor: 'Disabled', plan: 'Free learner' }
+      },
+    ];
+
+    let editingId = null;
+    let pendingDeleteId = null;
+    let currentProfileId = null;
+    let modalAvatar = '';
+
+    /* ---------------- tabs ---------------- */
+    function switchTab(tab) {
+      document.getElementById('tab-listing').classList.toggle('hidden', tab !== 'listing');
+      document.getElementById('tab-profile').classList.toggle('hidden', tab !== 'profile');
+      document.getElementById('tab-listing-btn').classList.toggle('active', tab === 'listing');
+      document.getElementById('tab-profile-btn').classList.toggle('active', tab === 'profile');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('tab-listing-btn').addEventListener('click', () => switchTab('listing'));
+    document.getElementById('tab-profile-btn').addEventListener('click', () => { if (!currentProfileId && users.length) currentProfileId = users[0].id; renderProfile(currentProfileId); switchTab('profile'); });
+
+    /* ---------------- listing render ---------------- */
+    let activeRoleFilters = [];
+    let activeStatusFilters = [];
+
+    function getFiltered() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      return users.filter(u => {
+        const matchesQ = !q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
+        const matchesRole = !activeRoleFilters.length || activeRoleFilters.includes(u.role);
+        const matchesStatus = !activeStatusFilters.length || activeStatusFilters.includes(u.status);
+        return matchesQ && matchesRole && matchesStatus;
+      });
+    }
+
+    function rowTemplate(u) {
+      return `
+      <tr>
+        <td>
+          <div class="flex items-center gap-3">
+            <img src="${u.avatar}" alt="" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <button data-action="view" data-id="${u.id}" class="font-display font-semibold text-sm truncate hover:text-teal transition-colors text-left">${u.name}</button>
+              <p class="text-xs text-ink/45 truncate sm:hidden">${u.email}</p>
+            </div>
+          </div>
+        </td>
+        <td class="col-email text-ink/70 whitespace-nowrap">${u.email}</td>
+        <td class="col-mobile text-ink/70 whitespace-nowrap">${u.mobile}</td>
+        <td><span class="role-badge role-${u.role.toLowerCase()}">${u.role}</span></td>
+        <td><span class="status-badge status-${u.status.toLowerCase()}">${u.status}</span></td>
+        <td class="col-join text-ink/60 whitespace-nowrap">${formatDate(u.joinDate)}</td>
+        <td class="text-right">
+          <div class="relative inline-block">
+            <button data-menu-toggle="menu-${u.id}" aria-label="User actions" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-ink/5 transition-colors ml-auto"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+            <div id="menu-${u.id}" class="dropdown-panel absolute right-0 mt-1 w-44 bg-white rounded-xl shadow-cardHover border border-ink/5 p-1.5 z-30 text-left">
+              <button data-action="view" data-id="${u.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="id-card" class="w-3.5 h-3.5 text-slate2"></i> View profile</button>
+              <button data-action="edit" data-id="${u.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="pencil" class="w-3.5 h-3.5 text-slate2"></i> Edit</button>
+              <button data-action="toggle-status" data-id="${u.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="${u.status === 'Active' ? 'user-x' : 'user-check'}" class="w-3.5 h-3.5 text-slate2"></i> ${u.status === 'Active' ? 'Suspend' : 'Activate'}</button>
+              <button data-action="delete" data-id="${u.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-coral/10 text-xs font-medium text-coral text-left"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete</button>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + 'T00:00:00');
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function render() {
+      const list = getFiltered();
+      document.getElementById('user-table-body').innerHTML = list.map(rowTemplate).join('');
+      document.getElementById('results-count').textContent = `Showing ${list.length} of ${users.length} users`;
+
+      document.getElementById('stat-total').textContent = users.length;
+      document.getElementById('stat-active').textContent = users.filter(u => u.status === 'Active').length;
+      document.getElementById('stat-instructors').textContent = users.filter(u => u.role === 'Instructor').length;
+      document.getElementById('stat-inactive').textContent = users.filter(u => u.status !== 'Active').length;
+
+      lucide.createIcons();
+    }
+    document.getElementById('search-input').addEventListener('input', render);
+
+    function applyFilters() {
+      activeRoleFilters = [...document.querySelectorAll('.filter-role:checked')].map(el => el.value);
+      activeStatusFilters = [...document.querySelectorAll('.filter-status:checked')].map(el => el.value);
+      const count = activeRoleFilters.length + activeStatusFilters.length;
+      const badge = document.getElementById('filter-count');
+      badge.textContent = count;
+      badge.classList.toggle('hidden', count === 0);
+      badge.classList.toggle('flex', count > 0);
+      render();
+      document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+    }
+    function resetFilters() {
+      document.querySelectorAll('.filter-role, .filter-status').forEach(el => el.checked = false);
+      applyFilters();
+    }
+
+    function exportUsers(type) {
+      const count = getFiltered().length;
+      showToast(`Exported ${count} user${count === 1 ? '' : 's'} as ${type}`);
+      document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+    }
+
+    /* ---------------- delegated clicks ---------------- */
+    document.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const { action, id } = actionEl.dataset;
+        if (action === 'view') { currentProfileId = id; renderProfile(id); switchTab('profile'); }
+        if (action === 'edit') openUserModal(id);
+        if (action === 'delete') openDeleteModal(id);
+        if (action === 'toggle-status') toggleStatus(id);
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+        return;
+      }
+      const toggle = e.target.closest('[data-menu-toggle]');
+      if (toggle) {
+        e.stopPropagation();
+        const panel = document.getElementById(toggle.dataset.menuToggle);
+        const isOpen = panel.classList.contains('open');
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+        if (!isOpen) panel.classList.add('open');
+        return;
+      }
+      if (!e.target.closest('.dropdown-panel')) {
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+      }
+    });
+
+    function toggleStatus(id) {
+      const u = users.find(x => x.id === id);
+      if (!u) return;
+      u.status = u.status === 'Active' ? 'Inactive' : 'Active';
+      render();
+      showToast(`${u.name} is now ${u.status.toLowerCase()}`);
+    }
+
+    /* ---------------- profile render ---------------- */
+    function renderProfile(id) {
+      const u = users.find(x => x.id === id);
+      if (!u) return;
+      currentProfileId = id;
+
+      document.getElementById('p-avatar').src = u.avatar;
+      document.getElementById('p-avatar').alt = u.name;
+      document.getElementById('p-name').textContent = u.name;
+      document.getElementById('p-role').textContent = u.role;
+      document.getElementById('p-role').className = `role-badge role-${u.role.toLowerCase()}`;
+      document.getElementById('p-status').textContent = u.status;
+      document.getElementById('p-status').className = `status-badge status-${u.status.toLowerCase()}`;
+      document.getElementById('p-email').innerHTML = `<i data-lucide="mail" class="w-3.5 h-3.5"></i> ${u.email}`;
+      document.getElementById('p-mobile').innerHTML = `<i data-lucide="phone" class="w-3.5 h-3.5"></i> ${u.mobile}`;
+
+      document.getElementById('p-courses-count').textContent = u.courses.length;
+      document.getElementById('p-certs-count').textContent = u.certs.length;
+      document.getElementById('p-joined').textContent = formatDate(u.joinDate);
+
+      document.getElementById('p-courses-list').innerHTML = u.courses.length ? u.courses.map(c => `
+        <div class="flex flex-col sm:flex-row gap-4 p-2.5 rounded-xl hover:bg-ink/[0.02] transition-colors">
+          <img src="${c.thumb}" alt="" class="w-full sm:w-28 h-24 sm:h-16 object-cover rounded-lg shrink-0">
+          <div class="flex-1 min-w-0">
+            <p class="text-[10.5px] font-mono-tag text-teal font-semibold uppercase">${c.category}</p>
+            <h4 class="font-display font-semibold text-sm mt-0.5 truncate">${c.title}</h4>
+            <div class="flex items-center gap-3 mt-2">
+              <div class="progress-track flex-1"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+              <span class="text-xs font-mono-tag font-semibold text-ink/70 shrink-0">${c.progress}%</span>
+            </div>
+          </div>
+        </div>`).join('') : `<p class="text-sm text-ink/50 py-4 text-center">No courses enrolled yet.</p>`;
+
+      document.getElementById('p-certs-list').innerHTML = u.certs.length ? u.certs.map(c => `
+        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl border border-ink/5 bg-paper2/50">
+          <span class="w-11 h-11 rounded-xl bg-ink text-amber flex items-center justify-center shrink-0"><i data-lucide="award" class="w-5 h-5"></i></span>
+          <div class="min-w-0"><h4 class="font-display font-semibold text-sm truncate">${c.title}</h4><p class="text-xs text-slate2 mt-0.5">Issued ${c.date}</p></div>
+        </div>`).join('') : `<p class="text-sm text-ink/50 py-4 text-center sm:col-span-2">No certificates earned yet.</p>`;
+
+      document.getElementById('p-personal-info').innerHTML = `
+        ${infoRow('Full name', u.name)}
+        ${infoRow('Email', u.email)}
+        ${infoRow('Mobile', u.mobile)}
+        ${infoRow('Gender', u.gender)}
+        ${infoRow('Date of birth', u.dob ? formatDate(u.dob) : '—')}
+        ${infoRow('Location', u.location)}
+        ${infoRow('Bio', u.bio || '—')}
+      `;
+
+      document.getElementById('p-account-info').innerHTML = `
+        ${infoRow('User ID', u.account.userId)}
+        ${infoRow('Account created', u.account.created)}
+        ${infoRow('Last login', u.account.lastLogin)}
+        ${infoRow('Login method', u.account.loginMethod)}
+        ${infoRow('Two-factor auth', u.account.twoFactor)}
+        ${infoRow('Plan', u.account.plan)}
+      `;
+
+      document.getElementById('p-activity-list').innerHTML = u.activity.length ? u.activity.map(a => `
+        <div class="timeline-item">
+          <span class="timeline-dot ${a.color}"></span>
+          <p class="text-sm leading-snug">${a.text}</p>
+          <p class="text-xs text-slate2 mt-0.5">${a.date}</p>
+        </div>`).join('') : `<p class="text-sm text-ink/50">No recent activity.</p>`;
+
+      lucide.createIcons();
+    }
+
+    function infoRow(label, value) {
+      return `<div class="flex items-start justify-between gap-4"><dt class="text-ink/50 shrink-0">${label}</dt><dd class="font-medium text-right">${value}</dd></div>`;
+    }
+
+    /* ---------------- add / edit user modal ---------------- */
+    const userModal = document.getElementById('user-modal');
+
+    function resetUserForm() {
+      ['f-name', 'f-email', 'f-mobile', 'f-dob', 'f-location', 'f-bio'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-gender').selectedIndex = 0;
+      document.getElementById('f-role').selectedIndex = 0;
+      document.getElementById('status-toggle').classList.add('on');
+      modalAvatar = '';
+      setAvatarPreview('');
+    }
+
+    function openUserModal(id) {
+      resetUserForm();
+      editingId = id || null;
+
+      if (editingId) {
+        const u = users.find(x => x.id === editingId);
+        document.getElementById('modal-eyebrow').textContent = 'Editing';
+        document.getElementById('modal-title').textContent = 'Edit user';
+        document.getElementById('modal-save-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Save changes';
+
+        document.getElementById('f-name').value = u.name;
+        document.getElementById('f-email').value = u.email;
+        document.getElementById('f-mobile').value = u.mobile;
+        document.getElementById('f-gender').value = u.gender;
+        document.getElementById('f-dob').value = u.dob;
+        document.getElementById('f-location').value = u.location;
+        document.getElementById('f-bio').value = u.bio || '';
+        document.getElementById('f-role').value = u.role;
+        document.getElementById('status-toggle').classList.toggle('on', u.status === 'Active');
+        modalAvatar = u.avatar;
+        setAvatarPreview(u.avatar);
+      } else {
+        document.getElementById('modal-eyebrow').textContent = 'New user';
+        document.getElementById('modal-title').textContent = 'Add a new user';
+        document.getElementById('modal-save-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Add user';
+      }
+
+      userModal.classList.remove('modal-hidden');
+      document.body.classList.add('sidebar-open');
+      lucide.createIcons();
+    }
+
+    function closeUserModal() { userModal.classList.add('modal-hidden'); document.body.classList.remove('sidebar-open'); }
+
+    function saveUser() {
+      const name = document.getElementById('f-name').value.trim();
+      if (!name) { document.getElementById('f-name').focus(); showToast('Full name is required', true); return; }
+
+      const data = {
+        name,
+        email: document.getElementById('f-email').value.trim(),
+        mobile: document.getElementById('f-mobile').value.trim(),
+        gender: document.getElementById('f-gender').value,
+        dob: document.getElementById('f-dob').value,
+        location: document.getElementById('f-location').value.trim(),
+        bio: document.getElementById('f-bio').value.trim(),
+        role: document.getElementById('f-role').value,
+        status: document.getElementById('status-toggle').classList.contains('on') ? 'Active' : 'Inactive',
+        avatar: modalAvatar || `https://i.pravatar.cc/150?u=${encodeURIComponent(name)}`,
+      };
+
+      if (editingId) {
+        const idx = users.findIndex(u => u.id === editingId);
+        users[idx] = { ...users[idx], ...data };
+        showToast('User updated');
+        if (currentProfileId === editingId) renderProfile(editingId);
+      } else {
+        users.unshift({ id: 'u' + Date.now(), joinDate: new Date().toISOString().slice(0, 10), courses: [], certs: [], activity: [], account: { userId: 'PW-' + Math.floor(10000 + Math.random() * 89999), created: 'Just now', lastLogin: 'Never', loginMethod: 'Email &amp; password', twoFactor: 'Disabled', plan: data.role === 'Student' ? 'Free learner' : data.role }, ...data });
+        showToast('User added');
+      }
+
+      render();
+      closeUserModal();
+    }
+
+    /* ---------------- avatar upload ---------------- */
+    function setAvatarPreview(url) {
+      const preview = document.getElementById('avatar-preview');
+      const icon = document.getElementById('avatar-placeholder-icon');
+      if (url) { preview.src = url; preview.classList.remove('hidden'); icon.classList.add('hidden'); }
+      else { preview.classList.add('hidden'); preview.src = ''; icon.classList.remove('hidden'); }
+    }
+    (function wireAvatarUploader() {
+      const zone = document.getElementById('avatar-dropzone');
+      const input = document.getElementById('avatar-input');
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleAvatarFile(e.dataTransfer.files[0]); });
+      input.addEventListener('change', () => { if (input.files[0]) handleAvatarFile(input.files[0]); });
+    })();
+    function handleAvatarFile(file) {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => { modalAvatar = e.target.result; setAvatarPreview(e.target.result); };
+      reader.readAsDataURL(file);
+    }
+
+    /* ---------------- delete modal ---------------- */
+    const deleteModal = document.getElementById('delete-modal');
+    function openDeleteModal(id) {
+      pendingDeleteId = id;
+      const u = users.find(x => x.id === id);
+      document.getElementById('delete-user-name').textContent = u ? `“${u.name}”` : 'this user';
+      deleteModal.classList.remove('modal-hidden');
+    }
+    function closeDeleteModal() { deleteModal.classList.add('modal-hidden'); pendingDeleteId = null; }
+    function confirmDelete() {
+      const wasProfile = currentProfileId === pendingDeleteId;
+      users = users.filter(u => u.id !== pendingDeleteId);
+      render();
+      closeDeleteModal();
+      showToast('User deleted');
+      if (wasProfile) switchTab('listing');
+    }
+
+    /* ---------------- toast ---------------- */
+    let toastTimer;
+    function showToast(msg, isError) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.querySelector('i').setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+      toast.querySelector('i').classList.toggle('text-coral', !!isError);
+      toast.querySelector('i').classList.toggle('text-teal', !isError);
+      lucide.createIcons();
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    /* ---------------- init ---------------- */
+    render();
+  </script>
+  <!-- user-management-js-end -->
+</body>
+
+</html>

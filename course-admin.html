@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Course Pathwise</title>
+  <meta name="description" content="Manage, add, edit and publish courseal on Pathwise.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <!-- custom-css-link -->
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <!-- favicon-link -->
+  <link rel="icon" type="image/x-icon" href="assets/image/favicon.svg">
+</head>
+<body class="bg-paper text-ink font-body antialiased">
+  <div class="flex min-h-screen">
+    <div id="sidebar-overlay"
+      class="dash-overlay fixed inset-0 bg-ink/40 backdrop-blur-[1px] z-40 lg:hidden opacity-0 invisible pointer-events-none">
+    </div>
+    <!-- sidebar-start -->
+    <aside id="sidebar"
+      class="dash-sidebar closed fixed lg:sticky top-0 left-0 h-screen w-72 shrink-0 bg-ink text-paper/85 flex flex-col z-50 lg:z-30">
+      <div class="flex items-center justify-between px-6 h-16 lg:h-20 border-b border-paper/10 shrink-0">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-lg bg-paper flex items-center justify-center"><i data-lucide="route"
+              class="w-5 h-5 text-ink"></i></span>
+          <span class="font-display font-bold text-xl tracking-tight text-paper">Pathwise</span>
+        </a>
+        <button id="sidebar-close" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg hover:bg-paper/10"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto no-scrollbar px-6 py-6 space-y-1 font-medium text-sm">
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 px-3">Admin</p>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i> Dashboard</a>
+        <a href="#top" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-xl"><i data-lucide="book-open"
+            class="w-[18px] h-[18px]"></i> courseal</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="users-round" class="w-[18px] h-[18px]"></i> Students</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="graduation-cap" class="w-[18px] h-[18px]"></i> Instructors</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="shapes" class="w-[18px] h-[18px]"></i> Categories</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="credit-card" class="w-[18px] h-[18px]"></i> Payments</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i> Reports</a>
+        <p class="font-mono-tag text-[10px] tracking-widest uppercase text-paper/40 mb-3 mt-6 px-3">Account</p>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="settings" class="w-[18px] h-[18px]"></i> Settings</a>
+        <a href="#"
+          class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-paper/5 transition-colors"><i
+            data-lucide="circle-help" class="w-[18px] h-[18px]"></i> Help &amp; Support</a>
+      </nav>
+
+      <div class="p-4 shrink-0 border-t border-paper/10">
+        <div class="rounded-2xl bg-paper/5 p-3.5 flex items-center gap-3">
+          <img src="https://i.pravatar.cc/80?img=13" alt="Devon Park"
+            class="w-10 h-10 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-paper truncate">Devon Park</p>
+            <p class="text-xs text-paper/50 truncate">Content admin</p>
+          </div>
+          <a href="login.html" aria-label="Log out" class="ml-auto p-2 rounded-lg hover:bg-paper/10 shrink-0"><i
+              data-lucide="log-out" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </aside>
+    <!-- sidebar-end -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- header-start -->
+      <header class="sticky top-0 z-30 bg-paper/90 backdrop-blur border-b border-ink/5">
+        <div class="flex items-center gap-3 sm:gap-4 h-16 lg:h-20 px-4 sm:px-6 lg:px-8">
+          <button id="sidebar-open" aria-label="Open menu"
+            class="lg:hidden p-2 -ml-1 rounded-lg hover:bg-ink/5 shrink-0"><i data-lucide="menu"
+              class="w-6 h-6"></i></button>
+          <div>
+            <p class="font-mono-tag text-[10px] tracking-widest uppercase text-teal font-semibold hidden sm:block">Admin
+            </p>
+            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight leading-tight">Course Management</h1>
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 ml-auto shrink-0">
+            <div class="relative">
+              <button data-menu-toggle="notif-panel" aria-label="Notifications"
+                class="relative p-2.5 rounded-full hover:bg-ink/5 transition-colors">
+                <i data-lucide="bell" class="w-5 h-5"></i><span class="badge-dot"></span>
+              </button>
+              <div id="notif-panel"
+                class="dropdown-panel absolute right-0 mt-2 w-72 max-w-[85vw] bg-white rounded-2xl shadow-cardHover border border-ink/5 p-3 z-40 text-sm">
+                <p class="font-display font-semibold text-sm mb-2 px-1">Notifications</p>
+                <p class="text-ink/60 px-1 py-2">3 courseal pending review.</p>
+              </div>
+            </div>
+            <div class="relative pl-1.5 sm:ml-1 border-l border-ink/10">
+              <button data-menu-toggle="profile-panel"
+                class="flex items-center gap-2.5 pl-2.5 sm:pl-3 py-1.5 pr-1.5 sm:pr-2 rounded-full hover:bg-ink/5 transition-colors">
+                <img src="https://i.pravatar.cc/80?img=13" alt="Devon Park"
+                  class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover">
+                <span class="hidden sm:block text-left leading-tight"><span class="block text-sm font-semibold">Devon
+                    Park</span><span class="block text-xs text-slate2">Content admin</span></span>
+                <i data-lucide="chevron-down" class="w-4 h-4 hidden sm:block text-slate2"></i>
+              </button>
+              <div id="profile-panel"
+                class="dropdown-panel absolute right-0 mt-2 w-52 bg-white rounded-2xl shadow-cardHover border border-ink/5 p-2 z-40">
+                <a href="#"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i
+                    data-lucide="user" class="w-4 h-4 text-slate2"></i> My profile</a>
+                <a href="#"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-ink/[0.04] text-sm font-medium"><i
+                    data-lucide="settings" class="w-4 h-4 text-slate2"></i> Settings</a>
+                <div class="h-px bg-ink/5 my-1.5"></div>
+                <a href="login.html"
+                  class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-coral/10 text-sm font-medium text-coral"><i
+                    data-lucide="log-out" class="w-4 h-4"></i> Log out</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+      <!-- header-end -->
+      <main id="top" class="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 space-y-6 max-w-[1600px] w-full mx-auto">
+        <!-- page-heading-start -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1.5">Content
+              library</p>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight">All courseal</h2>
+            <p class="text-sm text-ink/60 mt-1">Create, publish and manage every course on Pathwise from one place.</p>
+          </div>
+          <button onclick="openCourseModal()"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-paper font-semibold text-sm hover:bg-teal transition-colors shrink-0">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add course
+          </button>
+        </div>
+        <!-- page-heading-end -->
+        <!-- stats-strip-start -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-ink/10 text-ink flex items-center justify-center shrink-0"><i
+                data-lucide="library-big" class="w-5 h-5"></i></span>
+            <div class="min-w-0">
+              <p id="stat-total" class="font-display font-bold text-xl sm:text-2xl leading-none">-</p>
+              <p class="text-xs text-ink/60 mt-1">Total courseal</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-teal/10 text-teal flex items-center justify-center shrink-0"><i
+                data-lucide="check-circle-2" class="w-5 h-5"></i></span>
+            <div class="min-w-0">
+              <p id="stat-published" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+              <p class="text-xs text-ink/60 mt-1">Published</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-amber/15 text-amber-dark flex items-center justify-center shrink-0"><i
+                data-lucide="file-edit" class="w-5 h-5"></i></span>
+            <div class="min-w-0">
+              <p id="stat-draft" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+              <p class="text-xs text-ink/60 mt-1">Drafts &amp; pending</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-ink/5 shadow-card flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-xl bg-coral/10 text-coral flex items-center justify-center shrink-0"><i
+                data-lucide="users-round" class="w-5 h-5"></i></span>
+            <div class="min-w-0">
+              <p id="stat-students" class="font-display font-bold text-xl sm:text-2xl leading-none">–</p>
+              <p class="text-xs text-ink/60 mt-1">Total enrollments</p>
+            </div>
+          </div>
+        </section>
+        <!-- stats-strip-end -->
+        <!-- toolbar-start -->
+        <section class="bg-white rounded-2xl border border-ink/5 shadow-card p-4 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-3">
+            <label class="relative flex-1 min-w-[200px]">
+              <span class="sr-only">Search courseal</span>
+              <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate2"></i>
+              <input id="search-input" type="text" placeholder="Search by course or instructor..."
+                class="w-full pl-10 pr-3 py-2.5 rounded-full bg-paper2/60 border border-ink/10 text-sm placeholder:text-slate2 outline-none focus:border-teal focus:ring-1 focus:ring-teal transition">
+            </label>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="category-filter" class="field-select !w-auto !py-2.5 !text-sm">
+                <option value="all">All categories</option>
+                <option value="Design">Design</option>
+                <option value="Development">Development</option>
+                <option value="Data">Data</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Business">Business</option>
+              </select>
+
+              <select id="status-filter" class="field-select !w-auto !py-2.5 !text-sm">
+                <option value="all">All status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="pending">Pending review</option>
+              </select>
+
+              <select id="sort-select" class="field-select !w-auto !py-2.5 !text-sm">
+                <option value="newest">Sort: Newest</option>
+                <option value="name">Sort: Name A–Z</option>
+                <option value="price-low">Sort: Price low–high</option>
+                <option value="price-high">Sort: Price high–low</option>
+                <option value="rating">Sort: Rating</option>
+              </select>
+
+              <div class="flex items-center gap-1 bg-paper2/60 border border-ink/10 rounded-full p-1 ml-auto lg:ml-0">
+                <button id="view-grid-btn" aria-label="Grid view"
+                  class="view-btn active w-9 h-9 rounded-full flex items-center justify-center transition-colors"><i
+                    data-lucide="layout-grid" class="w-4 h-4"></i></button>
+                <button id="view-table-btn" aria-label="Table view"
+                  class="view-btn w-9 h-9 rounded-full flex items-center justify-center transition-colors hidden md:flex"><i
+                    data-lucide="list" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- toolbar-end -->
+        <!-- grid-view-start -->
+        <section id="grid-view">
+          <div id="course-grid-admin" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          <p id="empty-state" class="hidden text-center py-16 text-ink/50 text-sm">No courseal match your filters.</p>
+        </section>
+        <!-- grid-view-end -->
+        <!-- table-view-start -->
+        <section id="table-view" class="hidden bg-white rounded-2xl border border-ink/5 shadow-card overflow-hidden">
+          <div class="overflow-x-auto overflow-y-hidden ">
+            <table class="admin-table w-full text-sm">
+              <thead>
+                <tr class="text-left bg-paper2/50">
+                  <th class="min-w-[260px]">Course</th>
+                  <th>Instructor</th>
+                  <th>Category</th>
+                  <th>Rating</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="course-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <!-- table-view-end -->
+        <!-- pagination-start -->
+        <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-ink/60 pt-1">
+          <p id="results-count">Showing all courseal</p>
+          <div class="flex items-center gap-1.5">
+            <button
+              class="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center hover:bg-ink/5 transition-colors"
+              disabled><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <span
+              class="w-9 h-9 rounded-full bg-ink text-paper flex items-center justify-center font-semibold text-xs">1</span>
+            <button
+              class="w-9 h-9 rounded-full border border-ink/10 flex items-center justify-center hover:bg-ink/5 transition-colors"
+              disabled><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <!-- pagination-end -->
+      </main>
+    </div>
+  </div>
+  <!-- ------Add/Edit Modal Start ------- -->
+  <div id="course-modal"
+    class="modal-wrap modal-hidden fixed inset-0 z-[70] flex items-start sm:items-center justify-center p-3 sm:p-6">
+    <div class="modal-backdrop absolute inset-0 bg-ink/50 backdrop-blur-sm" onclick="closeCourseModal()"></div>
+
+    <div
+      class="modal-panel relative bg-white w-full max-w-3xl rounded-2xl sm:rounded-xl2 shadow-cardHover flex flex-col max-h-[92vh] mt-4 sm:mt-0">
+
+      <!-- modal header -->
+      <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-5 border-b border-ink/5 shrink-0">
+        <div>
+          <p class="font-mono-tag text-[10px] text-teal font-semibold tracking-widest uppercase mb-1"
+            id="modal-eyebrow">New course</p>
+          <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl tracking-tight">Add a new course</h3>
+        </div>
+        <button onclick="closeCourseModal()" aria-label="Close" class="p-2 rounded-full hover:bg-ink/5 shrink-0"><i
+            data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- modal body -->
+      <form id="course-form" onsubmit="return false;" class="overflow-y-auto px-5 sm:px-7 py-6 space-y-7">
+
+        <!-- Basic information -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-teal/10 text-teal"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Basic information</h4>
+          </div>
+          <div>
+            <label class="form-label" for="f-title">Course title</label>
+            <input id="f-title" type="text" class="form-input" placeholder="e.g. UI/UX Fundamentals" required>
+          </div>
+          <div>
+            <label class="form-label" for="f-subtitle">Subtitle</label>
+            <input id="f-subtitle" type="text" class="form-input" placeholder="A short one-line hook for this course">
+          </div>
+          <div>
+            <label class="form-label" for="f-shortdesc">Short description</label>
+            <textarea id="f-shortdesc" class="form-textarea" rows="2"
+              placeholder="Shown on course cards — keep it under 160 characters."></textarea>
+          </div>
+        </div>
+
+        <!-- Course details -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-amber/15 text-amber-dark"><i data-lucide="sliders-horizontal"
+                class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Course details</h4>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label class="form-label" for="f-level">Course level</label>
+              <select id="f-level" class="form-select">
+                <option>Beginner</option>
+                <option>Intermediate</option>
+                <option>Advanced</option>
+                <option>All levels</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="f-duration">Duration</label>
+              <input id="f-duration" type="text" class="form-input" placeholder="e.g. 6h 40m">
+            </div>
+            <div>
+              <label class="form-label" for="f-language">Language</label>
+              <select id="f-language" class="form-select">
+                <option>English</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>Hindi</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="f-fulldesc">Full description</label>
+            <textarea id="f-fulldesc" class="form-textarea" rows="4"
+              placeholder="What will students learn? Be specific about outcomes and projects."></textarea>
+          </div>
+        </div>
+
+        <!-- Media uploads -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-coral/10 text-coral"><i data-lucide="image" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Media</h4>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="form-label">Thumbnail <span class="text-ink/40 font-normal">(4:3, min
+                  600×450)</span></label>
+              <div id="thumb-dropzone"
+                class="dropzone course-thumb-wrap flex items-center justify-center relative overflow-hidden">
+                <input id="thumb-input" type="file" accept="image/*" class="hidden">
+                <div id="thumb-placeholder"
+                  class="flex flex-col items-center gap-1.5 text-center px-4 py-6 pointer-events-none">
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-slate2"></i>
+                  <p class="text-xs font-semibold text-ink/70">Click or drop an image</p>
+                  <p class="text-[11px] text-ink/40">PNG, JPG up to 5MB</p>
+                </div>
+                <img id="thumb-preview" class="hidden absolute inset-0 w-full h-full object-cover"
+                  alt="Thumbnail preview">
+                <button type="button" id="thumb-remove" onclick="removeUpload(event,'thumb')"
+                  aria-label="Remove thumbnail"
+                  class="hidden absolute top-2 right-2 w-7 h-7 rounded-full bg-ink/70 text-paper items-center justify-center hover:bg-coral transition-colors"><i
+                    data-lucide="x" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Banner <span class="text-ink/40 font-normal">(16:6, min 1200×450)</span></label>
+              <div id="banner-dropzone" class="dropzone flex items-center justify-center relative overflow-hidden"
+                style="aspect-ratio:16/6;">
+                <input id="banner-input" type="file" accept="image/*" class="hidden">
+                <div id="banner-placeholder"
+                  class="flex flex-col items-center gap-1.5 text-center px-4 py-6 pointer-events-none">
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-slate2"></i>
+                  <p class="text-xs font-semibold text-ink/70">Click or drop an image</p>
+                  <p class="text-[11px] text-ink/40">PNG, JPG up to 8MB</p>
+                </div>
+                <img id="banner-preview" class="hidden absolute inset-0 w-full h-full object-cover"
+                  alt="Banner preview">
+                <button type="button" id="banner-remove" onclick="removeUpload(event,'banner')"
+                  aria-label="Remove banner"
+                  class="hidden absolute top-2 right-2 w-7 h-7 rounded-full bg-ink/70 text-paper items-center justify-center hover:bg-coral transition-colors"><i
+                    data-lucide="x" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category & instructor -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-ink/10 text-ink"><i data-lucide="user-round" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Category &amp; instructor</h4>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label" for="f-category">Category</label>
+              <select id="f-category" class="form-select">
+                <option>Design</option>
+                <option>Development</option>
+                <option>Data</option>
+                <option>Marketing</option>
+                <option>Business</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="f-instructor">Instructor</label>
+              <select id="f-instructor" class="form-select">
+                <option>Sofia Chen</option>
+                <option>Marcus Webb</option>
+                <option>Priya Nair</option>
+                <option>Jonah Reyes</option>
+                <option>Elena Kovac</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="space-y-4 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-teal/10 text-teal"><i data-lucide="tag" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Pricing</h4>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label" for="f-price">Price (USD)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/40 text-sm">$</span>
+                <input id="f-price" type="number" min="0" step="1" class="form-input !pl-7" placeholder="0 for free">
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="f-compare">Compare-at price <span
+                  class="text-ink/40 font-normal">(optional)</span></label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/40 text-sm">$</span>
+                <input id="f-compare" type="number" min="0" step="1" class="form-input !pl-7"
+                  placeholder="Original price">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="space-y-3 pt-2 border-t border-ink/5">
+          <div class="flex items-center gap-2.5">
+            <span class="section-icon bg-amber/15 text-amber-dark"><i data-lucide="hash" class="w-4 h-4"></i></span>
+            <h4 class="font-display font-semibold text-base">Tags</h4>
+          </div>
+          <div id="tag-input-wrap"
+            class="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border border-ink/12 bg-white focus-within:border-teal focus-within:ring-1 focus-within:ring-teal transition">
+            <div id="tag-chips" class="flex flex-wrap gap-1.5"></div>
+            <input id="tag-input-field" type="text" placeholder="Type a tag and press Enter"
+              class="flex-1 outline-none text-sm py-1 px-1 bg-transparent">
+          </div>
+          <p class="text-[11px] text-ink/40">Tags help learners find this course through search.</p>
+        </div>
+
+        <!-- Publish status -->
+        <div class="flex items-center justify-between gap-4 pt-2 border-t border-ink/5">
+          <div>
+            <p class="font-display font-semibold text-sm">Publish this course</p>
+            <p class="text-xs text-ink/50 mt-0.5">Unpublished courseal are saved as drafts and stay hidden from
+              learners.</p>
+          </div>
+          <div id="publish-toggle" class="toggle-switch" onclick="this.classList.toggle('on')"><span
+              class="knob"></span></div>
+        </div>
+
+      </form>
+
+      <!-- modal footer -->
+      <div class="flex items-center justify-between gap-3 px-5 sm:px-7 py-4 border-t border-ink/5 shrink-0">
+        <button type="button" onclick="closeCourseModal()"
+          class="px-5 py-2.5 rounded-full font-semibold text-sm border border-ink/15 hover:bg-ink/5 transition-colors">Cancel</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="saveCourse(false)"
+            class="px-5 py-2.5 rounded-full font-semibold text-sm border border-ink/15 hover:bg-ink/5 transition-colors hidden sm:inline-flex">Save
+            as draft</button>
+          <button type="button" onclick="saveCourse(true)" id="modal-save-btn"
+            class="px-6 py-2.5 rounded-full font-semibold text-sm bg-ink text-paper hover:bg-teal transition-colors inline-flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i> Publish course
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <!-- ------Add/Edit Modal End------- -->
+  <!-- ------Delete Modal Start ------- -->
+  <div id="delete-modal" class="modal-wrap modal-hidden fixed inset-0 z-[80] flex items-center justify-center p-4">
+    <div class="modal-backdrop absolute inset-0 bg-ink/50 backdrop-blur-sm" onclick="closeDeleteModal()"></div>
+    <div class="modal-panel relative bg-white w-full max-w-sm rounded-2xl shadow-cardHover p-6 sm:p-7 text-center">
+      <span class="w-14 h-14 rounded-2xl bg-coral/10 text-coral flex items-center justify-center mx-auto"><i
+          data-lucide="trash-2" class="w-6 h-6"></i></span>
+      <h3 class="font-display font-bold text-lg mt-4">Delete this course?</h3>
+      <p class="text-sm text-ink/60 mt-2 leading-relaxed">You're about to permanently remove <span
+          id="delete-course-name" class="font-semibold text-ink">this course</span>. Enrolled students will lose access.
+        This can't be undone.</p>
+      <div class="flex items-center gap-3 mt-6">
+        <button onclick="closeDeleteModal()"
+          class="flex-1 px-4 py-2.5 rounded-full font-semibold text-sm border border-ink/15 hover:bg-ink/5 transition-colors">Cancel</button>
+        <button onclick="confirmDelete()"
+          class="flex-1 px-4 py-2.5 rounded-full font-semibold text-sm bg-coral text-white hover:bg-[#c94a3b] transition-colors">Delete
+          course</button>
+      </div>
+    </div>
+  </div>
+  <!-- ------Delete Modal Start ------- -->
+  <!-- toast-start-->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-[90] bg-ink text-paper px-5 py-3.5 rounded-2xl shadow-cardHover flex items-center gap-2.5 text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-teal"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+  <!-- toast-end-->
+  <!-- Tailwind-js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.js"></script>
+  <!-- Lucide-icons-cdn-link -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <!-- custom-js-start -->
+  <script src="assets/js/custom.js"></script>
+  <!-- course-management-js-start -->
+  <script>
+    lucide.createIcons();
+    /* ---------------- sidebar ---------------- */
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    document.getElementById('sidebar-open')?.addEventListener('click', () => {
+      sidebar.classList.remove('closed'); overlay.classList.remove('opacity-0', 'invisible', 'pointer-events-none'); document.body.classList.add('sidebar-open');
+    });
+    function closeSidebar() { sidebar.classList.add('closed'); overlay.classList.add('opacity-0', 'invisible', 'pointer-events-none'); document.body.classList.remove('sidebar-open'); }
+    document.getElementById('sidebar-close')?.addEventListener('click', closeSidebar);
+    overlay?.addEventListener('click', closeSidebar);
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) closeSidebar(); if (window.innerWidth < 768 && currentView === 'table') setView('grid'); });
+
+    /* ---------------- mock data ---------------- */
+    let courseal = [
+      { id: 'c1', title: 'UI/UX Fundamentals', subtitle: 'Design real interfaces from brief to prototype', category: 'Design', instructor: 'Sofia Chen', level: 'Beginner', duration: '6h 40m', language: 'English', price: 79, compare: 129, rating: 4.9, students: 2340, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&h=320&fit=crop', banner: '', tags: ['figma', 'wireframing', 'prototyping'], shortDesc: 'Learn end-to-end UI/UX from wireframe to polished prototype.' },
+      { id: 'c2', title: 'Advanced React Patterns', subtitle: 'Hooks, performance and composition at scale', category: 'Development', instructor: 'Marcus Webb', level: 'Advanced', duration: '9h 10m', language: 'English', price: 99, compare: 149, rating: 4.8, students: 1870, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=500&h=320&fit=crop', banner: '', tags: ['react', 'hooks', 'architecture'], shortDesc: 'Master composition patterns used in production React apps.' },
+      { id: 'c3', title: 'Data Storytelling with Python', subtitle: 'Turn raw data into decisions people act on', category: 'Data', instructor: 'Priya Nair', level: 'Intermediate', duration: '7h 55m', language: 'English', price: 89, compare: 0, rating: 4.7, students: 1420, status: 'pending', thumbnail: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=320&fit=crop', banner: '', tags: ['python', 'pandas', 'visualization'], shortDesc: 'Build compelling data narratives using Python and visualization.' },
+      { id: 'c4', title: 'Brand Strategy Foundations', subtitle: 'Position and name a brand people remember', category: 'Business', instructor: 'Elena Kovac', level: 'Beginner', duration: '5h 20m', language: 'English', price: 59, compare: 0, rating: 4.6, students: 980, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=320&fit=crop', banner: '', tags: ['branding', 'positioning', 'strategy'], shortDesc: 'A practical framework for building a brand from scratch.' },
+      { id: 'c5', title: 'SQL for Analysts', subtitle: 'Query, join and model relational data with confidence', category: 'Data', instructor: 'Jonah Reyes', level: 'Beginner', duration: '4h 45m', language: 'English', price: 0, compare: 0, rating: 4.5, students: 3210, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=500&h=320&fit=crop', banner: '', tags: ['sql', 'databases', 'analytics'], shortDesc: 'Go from zero to confident with everyday analyst SQL.' },
+      { id: 'c6', title: 'Motion Design Basics', subtitle: 'Bring interfaces to life with purposeful animation', category: 'Design', instructor: 'Sofia Chen', level: 'Intermediate', duration: '6h 05m', language: 'English', price: 69, compare: 99, rating: 4.8, students: 760, status: 'draft', thumbnail: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&h=320&fit=crop', banner: '', tags: ['motion', 'after-effects', 'ui'], shortDesc: 'Principles and tools for expressive, useful UI motion.' },
+      { id: 'c7', title: 'Growth Marketing 101', subtitle: 'Channels, funnels and experiments that compound', category: 'Marketing', instructor: 'Elena Kovac', level: 'Beginner', duration: '5h 50m', language: 'English', price: 49, compare: 79, rating: 4.4, students: 1120, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=500&h=320&fit=crop', banner: '', tags: ['growth', 'funnels', 'experiments'], shortDesc: 'A hands-on intro to growth channels and experimentation.' },
+      { id: 'c8', title: 'Copywriting for Product', subtitle: 'Words that guide, not decorate', category: 'Marketing', instructor: 'Marcus Webb', level: 'Intermediate', duration: '3h 30m', language: 'English', price: 39, compare: 0, rating: 4.6, students: 640, status: 'draft', thumbnail: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=500&h=320&fit=crop', banner: '', tags: ['copywriting', 'ux-writing'], shortDesc: 'Write interface copy that helps people move forward.' },
+      { id: 'c9', title: 'Front-End Foundations', subtitle: 'HTML, CSS and JavaScript, taught properly', category: 'Development', instructor: 'Jonah Reyes', level: 'Beginner', duration: '11h 15m', language: 'English', price: 0, compare: 0, rating: 4.9, students: 4870, status: 'published', thumbnail: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=320&fit=crop', banner: '', tags: ['html', 'css', 'javascript'], shortDesc: 'The fundamentals every front-end developer needs first.' },
+      { id: 'c10', title: 'UX Research Essentials', subtitle: 'Talk to users, find signal, decide with evidence', category: 'Design', instructor: 'Priya Nair', level: 'Intermediate', duration: '5h 05m', language: 'English', price: 75, compare: 110, rating: 4.7, students: 890, status: 'pending', thumbnail: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=320&fit=crop', banner: '', tags: ['research', 'interviews', 'usability'], shortDesc: 'Run interviews and usability tests that actually shape product.' },
+    ];
+
+    let currentView = 'grid';
+    let editingId = null;
+    let pendingDeleteId = null;
+    let modalTags = [];
+    let modalThumb = '';
+    let modalBanner = '';
+
+    const fmtPrice = (p) => (!p || p === 0) ? 'Free' : `$${p}`;
+    const statusLabel = { published: 'Published', draft: 'Draft', pending: 'Pending review' };
+
+    /* ---------------- rendering ---------------- */
+    function getFiltered() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('category-filter').value;
+      const stat = document.getElementById('status-filter').value;
+      const sort = document.getElementById('sort-select').value;
+
+      let list = courseal.filter(c => {
+        const matchesQ = !q || c.title.toLowerCase().includes(q) || c.instructor.toLowerCase().includes(q);
+        const matchesCat = cat === 'all' || c.category === cat;
+        const matchesStat = stat === 'all' || c.status === stat;
+        return matchesQ && matchesCat && matchesStat;
+      });
+
+      if (sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title));
+      else if (sort === 'price-low') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-high') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else list = list.slice().reverse();
+      return list;
+    }
+    function stars(rating) {
+      const full = Math.round(rating);
+      return '★'.repeat(full) + '☆'.repeat(5 - full);
+    }
+    function cardTemplate(c) {
+      return `
+      <article class="lift bg-white rounded-2xl border border-ink/5 shadow-card overflow-hidden flex flex-col">
+        <div class="course-thumb-wrap relative overflow-hidden">
+          <img src="${c.thumbnail}" alt="${c.title}" class="w-full h-full object-cover">
+          <span class="status-badge status-${c.status} absolute top-2.5 left-2.5">${statusLabel[c.status]}</span>
+          <span class="absolute top-2.5 right-2.5 bg-white/95 backdrop-blur rounded-full px-2.5 py-1 text-[11px] font-mono-tag font-semibold flex items-center gap-1">
+            <span class="text-amber">★</span> ${c.rating}
+          </span>
+        </div>
+        <div class="p-4 sm:p-5 flex flex-col flex-1">
+          <p class="text-[10.5px] font-mono-tag text-teal font-semibold tracking-wide uppercase">${c.category}</p>
+          <h4 class="font-display font-semibold text-[15px] mt-1 leading-snug">${c.title}</h4>
+          <div class="flex items-center gap-2 mt-2.5">
+            <img src="https://i.pravatar.cc/60?u=${encodeURIComponent(c.instructor)}" class="w-5 h-5 rounded-full object-cover" alt="">
+            <span class="text-xs text-ink/60">${c.instructor}</span>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-ink/5">
+            <span class="font-display font-bold text-base">${fmtPrice(c.price)}</span>
+            <div class="relative">
+              <button data-menu-toggle="menu-${c.id}" aria-label="Course actions" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-ink/5 transition-colors"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+              <div id="menu-${c.id}" class="dropdown-panel absolute right-0 bottom-9 w-40 bg-white rounded-xl shadow-cardHover border border-ink/5 p-1.5 z-30">
+                <a href="course-detail.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium"><i data-lucide="eye" class="w-3.5 h-3.5 text-slate2"></i> Preview</a>
+                <button data-action="edit" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="pencil" class="w-3.5 h-3.5 text-slate2"></i> Edit</button>
+                <button data-action="duplicate" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="copy" class="w-3.5 h-3.5 text-slate2"></i> Duplicate</button>
+                <button data-action="delete" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-coral/10 text-xs font-medium text-coral text-left"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+    function rowTemplate(c) {
+      return `
+      <tr>
+        <td>
+          <div class="flex items-center gap-3">
+            <img src="${c.thumbnail}" alt="" class="w-14 h-10 rounded-lg object-cover shrink-0">
+            <div class="min-w-0">
+              <p class="font-display font-semibold text-sm truncate">${c.title}</p>
+              <p class="text-xs text-ink/50 truncate">${c.subtitle || ''}</p>
+            </div>
+          </div>
+        </td>
+        <td class="text-ink/70 whitespace-nowrap">${c.instructor}</td>
+        <td><span class="text-xs font-mono-tag font-semibold text-teal">${c.category}</span></td>
+        <td class="whitespace-nowrap"><span class="text-amber">★</span> ${c.rating}</td>
+        <td class="font-semibold whitespace-nowrap">${fmtPrice(c.price)}</td>
+        <td><span class="status-badge status-${c.status}">${statusLabel[c.status]}</span></td>
+        <td class="text-right">
+          <div class="relative inline-block">
+            <button data-menu-toggle="rowmenu-${c.id}" aria-label="Course actions" class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-ink/5 transition-colors ml-auto"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
+            <div id="rowmenu-${c.id}" class="dropdown-panel absolute right-0 mt-1 w-40 bg-white rounded-xl shadow-cardHover border border-ink/5 p-1.5 z-30 text-left">
+              <a href="course-detail.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium"><i data-lucide="eye" class="w-3.5 h-3.5 text-slate2"></i> Preview</a>
+              <button data-action="edit" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="pencil" class="w-3.5 h-3.5 text-slate2"></i> Edit</button>
+              <button data-action="duplicate" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-ink/[0.04] text-xs font-medium text-left"><i data-lucide="copy" class="w-3.5 h-3.5 text-slate2"></i> Duplicate</button>
+              <button data-action="delete" data-id="${c.id}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-coral/10 text-xs font-medium text-coral text-left"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete</button>
+            </div>
+          </div>
+        </td>
+      </tr>`;
+    }
+    function render() {
+      const list = getFiltered();
+      document.getElementById('course-grid-admin').innerHTML = list.map(cardTemplate).join('');
+      document.getElementById('course-table-body').innerHTML = list.map(rowTemplate).join('');
+      document.getElementById('empty-state').classList.toggle('hidden', list.length > 0);
+      document.getElementById('course-grid-admin').classList.toggle('hidden', list.length === 0);
+      document.getElementById('results-count').textContent = `Showing ${list.length} of ${courseal.length} courseal`;
+
+      document.getElementById('stat-total').textContent = courseal.length;
+      document.getElementById('stat-published').textContent = courseal.filter(c => c.status === 'published').length;
+      document.getElementById('stat-draft').textContent = courseal.filter(c => c.status !== 'published').length;
+      document.getElementById('stat-students').textContent = courseal.reduce((s, c) => s + (c.students || 0), 0).toLocaleString();
+
+      lucide.createIcons();
+    }
+
+    ['search-input', 'category-filter', 'status-filter', 'sort-select'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    function setView(view) {
+      currentView = view;
+      document.getElementById('grid-view').classList.toggle('hidden', view !== 'grid');
+      document.getElementById('table-view').classList.toggle('hidden', view !== 'table');
+      document.getElementById('view-grid-btn').classList.toggle('active', view === 'grid');
+      document.getElementById('view-table-btn').classList.toggle('active', view === 'table');
+    }
+    document.getElementById('view-grid-btn').addEventListener('click', () => setView('grid'));
+    document.getElementById('view-table-btn').addEventListener('click', () => setView('table'));
+
+    /* ---------------- delegated clicks: action menus ---------------- */
+    document.addEventListener('click', (e) => {
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const { action, id } = actionEl.dataset;
+        if (action === 'edit') openCourseModal(id);
+        if (action === 'duplicate') duplicateCourse(id);
+        if (action === 'delete') openDeleteModal(id);
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+        return;
+      }
+      const toggle = e.target.closest('[data-menu-toggle]');
+      if (toggle) {
+        e.stopPropagation();
+        const panel = document.getElementById(toggle.dataset.menuToggle);
+        const isOpen = panel.classList.contains('open');
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+        if (!isOpen) panel.classList.add('open');
+        return;
+      }
+      if (!e.target.closest('.dropdown-panel')) {
+        document.querySelectorAll('.dropdown-panel.open').forEach(p => p.classList.remove('open'));
+      }
+    });
+
+    function duplicateCourse(id) {
+      const c = courseal.find(x => x.id === id);
+      if (!c) return;
+      const copy = { ...c, id: 'c' + Date.now(), title: c.title + ' (copy)', status: 'draft', students: 0 };
+      courseal.unshift(copy);
+      render();
+      showToast('Course duplicated as a draft');
+    }
+
+    /* ---------------- add / edit modal ---------------- */
+    const courseModal = document.getElementById('course-modal');
+
+    function resetForm() {
+      ['f-title', 'f-subtitle', 'f-shortdesc', 'f-duration', 'f-fulldesc', 'f-price', 'f-compare'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('f-level').selectedIndex = 0;
+      document.getElementById('f-language').selectedIndex = 0;
+      document.getElementById('f-category').selectedIndex = 0;
+      document.getElementById('f-instructor').selectedIndex = 0;
+      modalTags = [];
+      renderTagChips();
+      modalThumb = ''; modalBanner = '';
+      setUploadPreview('thumb', '');
+      setUploadPreview('banner', '');
+      document.getElementById('publish-toggle').classList.remove('on');
+    }
+
+    function openCourseModal(id) {
+      resetForm();
+      editingId = id || null;
+
+      if (editingId) {
+        const c = courseal.find(x => x.id === editingId);
+        document.getElementById('modal-eyebrow').textContent = 'Editing';
+        document.getElementById('modal-title').textContent = 'Edit course';
+        document.getElementById('modal-save-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Save changes';
+
+        document.getElementById('f-title').value = c.title;
+        document.getElementById('f-subtitle').value = c.subtitle || '';
+        document.getElementById('f-shortdesc').value = c.shortDesc || '';
+        document.getElementById('f-level').value = c.level;
+        document.getElementById('f-duration').value = c.duration;
+        document.getElementById('f-language').value = c.language;
+        document.getElementById('f-fulldesc').value = c.fullDesc || '';
+        document.getElementById('f-category').value = c.category;
+        document.getElementById('f-instructor').value = c.instructor;
+        document.getElementById('f-price').value = c.price;
+        document.getElementById('f-compare').value = c.compare || '';
+        modalTags = [...(c.tags || [])];
+        renderTagChips();
+        modalThumb = c.thumbnail; modalBanner = c.banner || '';
+        setUploadPreview('thumb', c.thumbnail);
+        if (c.banner) setUploadPreview('banner', c.banner);
+        if (c.status === 'published') document.getElementById('publish-toggle').classList.add('on');
+      } else {
+        document.getElementById('modal-eyebrow').textContent = 'New course';
+        document.getElementById('modal-title').textContent = 'Add a new course';
+        document.getElementById('modal-save-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Publish course';
+      }
+
+      courseModal.classList.remove('modal-hidden');
+      document.body.classList.add('sidebar-open');
+      lucide.createIcons();
+    }
+
+    function closeCourseModal() {
+      courseModal.classList.add('modal-hidden');
+      document.body.classList.remove('sidebar-open');
+    }
+
+    function saveCourse(publish) {
+      const title = document.getElementById('f-title').value.trim();
+      if (!title) { document.getElementById('f-title').focus(); showToast('Course title is required', true); return; }
+
+      const data = {
+        title,
+        subtitle: document.getElementById('f-subtitle').value.trim(),
+        shortDesc: document.getElementById('f-shortdesc').value.trim(),
+        level: document.getElementById('f-level').value,
+        duration: document.getElementById('f-duration').value.trim() || '—',
+        language: document.getElementById('f-language').value,
+        fullDesc: document.getElementById('f-fulldesc').value.trim(),
+        category: document.getElementById('f-category').value,
+        instructor: document.getElementById('f-instructor').value,
+        price: parseFloat(document.getElementById('f-price').value) || 0,
+        compare: parseFloat(document.getElementById('f-compare').value) || 0,
+        tags: [...modalTags],
+        thumbnail: modalThumb || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=320&fit=crop',
+        banner: modalBanner,
+        status: publish || document.getElementById('publish-toggle').classList.contains('on') ? 'published' : 'draft',
+      };
+
+      if (editingId) {
+        const idx = courseal.findIndex(c => c.id === editingId);
+        courseal[idx] = { ...courseal[idx], ...data };
+        showToast('Course updated');
+      } else {
+        courseal.unshift({ id: 'c' + Date.now(), rating: 0, students: 0, ...data });
+        showToast(data.status === 'published' ? 'Course published' : 'Course saved as draft');
+      }
+
+      render();
+      closeCourseModal();
+    }
+
+    /* ---------------- tags ---------------- */
+    function renderTagChips() {
+      document.getElementById('tag-chips').innerHTML = modalTags.map((t, i) => `
+        <span class="tag-chip">${t}<button type="button" onclick="removeTag(${i})" aria-label="Remove ${t}"><i data-lucide="x" class="w-3 h-3"></i></button></span>
+      `).join('');
+      lucide.createIcons();
+    }
+    function removeTag(i) { modalTags.splice(i, 1); renderTagChips(); }
+    document.getElementById('tag-input-field').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const val = e.target.value.trim().replace(/,/g, '');
+        if (val && !modalTags.includes(val)) { modalTags.push(val); renderTagChips(); }
+        e.target.value = '';
+      } else if (e.key === 'Backspace' && !e.target.value && modalTags.length) {
+        modalTags.pop(); renderTagChips();
+      }
+    });
+
+    /* ---------------- uploads ---------------- */
+    function setUploadPreview(kind, url) {
+      const preview = document.getElementById(`${kind}-preview`);
+      const placeholder = document.getElementById(`${kind}-placeholder`);
+      const remove = document.getElementById(`${kind}-remove`);
+      if (url) {
+        preview.src = url; preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        remove.classList.remove('hidden'); remove.classList.add('flex');
+      } else {
+        preview.classList.add('hidden'); preview.src = '';
+        placeholder.classList.remove('hidden');
+        remove.classList.add('hidden'); remove.classList.remove('flex');
+      }
+    }
+    function removeUpload(e, kind) {
+      e.stopPropagation();
+      if (kind === 'thumb') modalThumb = ''; else modalBanner = '';
+      setUploadPreview(kind, '');
+    }
+    function wireUploader(kind) {
+      const zone = document.getElementById(`${kind}-dropzone`);
+      const input = document.getElementById(`${kind}-input`);
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault(); zone.classList.remove('dragover');
+        if (e.dataTransfer.files[0]) handleFile(kind, e.dataTransfer.files[0]);
+      });
+      input.addEventListener('change', () => { if (input.files[0]) handleFile(kind, input.files[0]); });
+    }
+    function handleFile(kind, file) {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        if (kind === 'thumb') modalThumb = e.target.result; else modalBanner = e.target.result;
+        setUploadPreview(kind, e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+    wireUploader('thumb'); wireUploader('banner');
+
+    /* ---------------- delete modal ---------------- */
+    const deleteModal = document.getElementById('delete-modal');
+    function openDeleteModal(id) {
+      pendingDeleteId = id;
+      const c = courseal.find(x => x.id === id);
+      document.getElementById('delete-course-name').textContent = c ? `“${c.title}”` : 'this course';
+      deleteModal.classList.remove('modal-hidden');
+    }
+    function closeDeleteModal() { deleteModal.classList.add('modal-hidden'); pendingDeleteId = null; }
+    function confirmDelete() {
+      courseal = courseal.filter(c => c.id !== pendingDeleteId);
+      render();
+      closeDeleteModal();
+      showToast('Course deleted');
+    }
+
+    /* ---------------- toast ---------------- */
+    let toastTimer;
+    function showToast(msg, isError) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.querySelector('i').setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle-2');
+      toast.querySelector('i').classList.toggle('text-coral', !!isError);
+      toast.querySelector('i').classList.toggle('text-teal', !isError);
+      lucide.createIcons();
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    /* ---------------- init ---------------- */
+    render();
+  </script>
+  <!-- course-management-js-end -->
+</body>
+
+</html>
